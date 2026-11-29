@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Matching activity prototype</title>
+  <style>
+    :root{--ink:#173d2d;--accent:#1f6b45;--pale:#edf7f0;--rule:#bad8c5;--wrong:#9b432a}*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:3rem 1rem}h1{font:600 clamp(2.2rem,6vw,4.5rem)/1.02 Georgia,serif;color:#0f4a32}.intro{font-size:1.2rem}.activity{display:grid;gap:.8rem;margin:2rem 0}.row{display:grid;grid-template-columns:1fr minmax(200px,.45fr);gap:1rem;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:1rem}.row.correct{border-color:var(--accent);background:var(--pale)}.row.wrong{border-color:var(--wrong)}select,button{min-height:44px;border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--ink);padding:.6rem;font:inherit}button{background:var(--accent);color:#fff;font-weight:700}.actions{display:flex;flex-wrap:wrap;gap:.7rem}#feedback{min-height:1.6rem;font-weight:700}@media(max-width:650px){.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body><main>
+  <!-- [EDIT 1] Replace the title and instructions with your own teaching or research task. -->
+  <p>Prepared prototype · Create, Use, Investigate</p>
+  <h1>Match the evidence to the claim</h1>
+  <p class="intro">Choose the claim best supported by each piece of evidence. Then check your reasoning.</p>
+  <section class="activity" aria-label="Matching activity">
+    <!-- [EDIT 2] Change each prompt, answer and option. Keep data-answer equal to the correct option value. -->
+    <div class="row"><p><strong>Evidence A.</strong> Students revised more successfully after comparing the feedback with two worked examples.</p><select data-answer="comparison"><option value="">Choose…</option><option value="speed">The activity mainly increased speed.</option><option value="comparison">Worked comparison may have supported revision.</option><option value="cause">The examples caused long-term improvement.</option></select></div>
+    <div class="row"><p><strong>Evidence B.</strong> The class reported that the tool was easy to use, but no learning outcome was measured.</p><select data-answer="usability"><option value="">Choose…</option><option value="learning">The tool improved learning.</option><option value="usability">The evidence supports a usability claim only.</option><option value="transfer">Learning transferred to new tasks.</option></select></div>
+    <div class="row"><p><strong>Evidence C.</strong> Three participants could not access the paid feature used in the demonstration.</p><select data-answer="access"><option value="">Choose…</option><option value="access">Access conditions limited participation.</option><option value="quality">The tool produced low-quality work.</option><option value="motivation">Participants lacked motivation.</option></select></div>
+  </section>
+  <div class="actions"><button type="button" id="check">Check matches</button><button type="button" id="reset">Reset</button></div>
+  <p id="feedback" role="status"></p>
+  <!-- [EDIT 3] Ask your agent to change the feedback tone, colours or layout after the logic works. -->
+</main><script>
+const rows=[...document.querySelectorAll('.row')],feedback=document.querySelector('#feedback');
+document.querySelector('#check').addEventListener('click',()=>{if(rows.some(r=>!r.querySelector('select').value)){feedback.textContent='Complete every match first.';return}let correct=0;rows.forEach(r=>{const s=r.querySelector('select'),ok=s.value===s.dataset.answer;r.classList.toggle('correct',ok);r.classList.toggle('wrong',!ok);if(ok)correct++});feedback.textContent=correct===rows.length?'All matches are defensible. Now explain why each claim stays within the evidence.':`${correct} of ${rows.length} correct. Recheck the marked row${correct===rows.length-1?'':'s'}.`});
+document.querySelector('#reset').addEventListener('click',()=>{rows.forEach(r=>{r.querySelector('select').value='';r.classList.remove('correct','wrong')});feedback.textContent=''});
+</script></body></html>

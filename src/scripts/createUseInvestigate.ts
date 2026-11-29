@@ -1,0 +1,20 @@
+import { bindLessonShortcuts, syncLessonNavigation } from './lessonDeck';
+import { initLessonTimer } from './lessonTimer';
+const accessKey = 'create-use-investigate-20261130-access';
+const slides = Array.from(document.querySelectorAll<HTMLElement>('.cui-deck .slide'));
+const overview = document.querySelector<HTMLDialogElement>('.overview-dialog');
+const translate = document.querySelector<HTMLButtonElement>('[data-global-translate]');
+const seminar = document.querySelector<HTMLElement>('[data-cui-seminar]');
+const gate = document.querySelector<HTMLElement>('[data-cui-access]');
+let current = 0; let unlocked = false;
+function syncTranslation() { const zh = slides[current]?.dataset.currentLanguage === 'zh'; if (translate) { translate.textContent = zh ? 'English' : '中文'; translate.setAttribute('aria-pressed', String(zh)); } }
+function showSlide(index: number) { if (!unlocked) return; current = Math.max(0, Math.min(slides.length - 1, index)); slides.forEach((slide, i) => { const active = i === current; slide.classList.toggle('is-active', active); slide.setAttribute('aria-hidden', String(!active)); if (active) slide.scrollTop = 0; }); const label = document.querySelector('[data-current-slide]'); if (label) label.textContent = String(current + 1); const progress = document.querySelector<HTMLElement>('.progress-track span'); if (progress) progress.style.width = `${((current + 1) / slides.length) * 100}%`; syncLessonNavigation(current, slides.length); history.replaceState(null, '', `#slide-${current + 1}`); syncTranslation(); }
+function unlock() { if (unlocked || !seminar || !gate) return; unlocked = true; seminar.hidden = false; gate.hidden = true; try { sessionStorage.setItem(accessKey, 'yes'); } catch {} bindLessonShortcuts(showSlide, () => current, slides.length, overview); initLessonTimer(); const requested = Number(location.hash.match(/^#slide-(\d+)$/)?.[1] || 1) - 1; showSlide(requested); }
+const total = document.querySelector('[data-slide-total]'); if (total) total.textContent = String(slides.length);
+slides.forEach((slide, index) => { slide.dataset.currentLanguage = 'en'; const item = document.createElement('li'); const button = document.createElement('button'); button.type = 'button'; button.textContent = slide.dataset.title || `Slide ${index + 1}`; button.addEventListener('click', () => { showSlide(index); overview?.close(); }); item.append(button); overview?.querySelector('ol')?.append(item); });
+document.querySelector<HTMLFormElement>('[data-cui-access-form]')?.addEventListener('submit', (event) => { event.preventDefault(); const input = document.querySelector<HTMLInputElement>('#cui-access-code'); const feedback = document.querySelector<HTMLElement>('[data-cui-access-feedback]'); if (input?.value.trim() === '20261130') unlock(); else { if (feedback) feedback.textContent = 'That code does not match this seminar. Please check the code provided by the facilitator.'; input?.setAttribute('aria-invalid', 'true'); input?.focus(); } });
+document.querySelectorAll<HTMLButtonElement>('[data-nav]').forEach((button) => button.addEventListener('click', () => showSlide(current + (button.dataset.nav === 'next' ? 1 : -1))));
+translate?.addEventListener('click', () => { const slide = slides[current]; if (!slide) return; const zh = slide.dataset.currentLanguage !== 'zh'; slide.dataset.currentLanguage = zh ? 'zh' : 'en'; slide.querySelectorAll<HTMLElement>('[data-language]').forEach((panel) => { panel.hidden = panel.dataset.language !== (zh ? 'zh' : 'en'); }); syncTranslation(); });
+document.querySelector('[data-overview]')?.addEventListener('click', () => overview?.showModal()); document.querySelector('[data-close-overview]')?.addEventListener('click', () => overview?.close());
+document.querySelector('[data-fullscreen]')?.addEventListener('click', () => { const result = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); void result.catch(() => {}); });
+try { if (sessionStorage.getItem(accessKey) === 'yes') unlock(); } catch {}

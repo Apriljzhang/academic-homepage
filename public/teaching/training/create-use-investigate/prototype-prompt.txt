@@ -1,0 +1,24 @@
+I am adapting the attached single-file HTML matching activity for an educational purpose. Work iteratively with me; do not replace the whole file without first explaining the intended changes.
+
+My context
+- Learners: [EDIT]
+- Topic or professional task: [EDIT]
+- Learning purpose: [EDIT]
+- What learners should do after receiving feedback: [EDIT]
+
+First change only the content
+1. Replace the title and instructions.
+2. Replace the three prompts and answer options.
+3. Keep one defensible correct answer per row and preserve the existing check/reset logic.
+4. Use British English. Do not invent factual evidence: mark any content I need to verify.
+
+Then test
+1. Open the page in a browser.
+2. Check incomplete, fully correct, partly correct and reset states.
+3. Check keyboard use and a narrow/mobile viewport.
+4. Report what worked, what failed and what you changed.
+
+Only after the interaction works
+- Suggest one visual improvement and one feedback improvement.
+- Do not add accounts, analytics, remote storage or external libraries.
+- Keep the file downloadable and usable offline.

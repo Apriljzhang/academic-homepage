@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { vibeQGrid, vibeQSetVersion, vibeQStatements } from '../../../../data/createUseInvestigateQSet';
+import '../../../../styles/vibe-q-sort.css';
+
+const title = 'Q sort · Create, Use, Investigate';
+const description = 'Anonymous bilingual Q sorting activity on generative-AI professional development for educators.';
+---
+
+<BaseLayout {title} {description}>
+  <main class="vqs-page" id="main-content">
+    <header class="vqs-header">
+      <a href="/teaching/training/create-use-investigate/" class="vqs-back">← Seminar</a>
+      <div>
+        <p class="vqs-kicker">University of Macau · 30 November 2026</p>
+        <h1>Create, Use, Investigate: Vibe Coding for Educators</h1>
+        <p>Anonymous Q sorting teaching demonstration · 匿名Q排序教學示範</p>
+      </div>
+      <button type="button" class="vqs-language" data-vqs-language aria-pressed="false">中文</button>
+    </header>
+
+    <section class="vqs-notice" aria-labelledby="vqs-boundary-title">
+      <div data-vqs-lang="en">
+        <h2 id="vqs-boundary-title">Before you begin</h2>
+        <p>This is a teaching demonstration and pilot, not an ethics-approved research study. Your anonymous sort will be saved and used in today's live analysis only. Do not enter your name, email, institution, student/staff number, or details that identify you or another person.</p>
+      </div>
+      <div data-vqs-lang="zh" lang="zh-Hant" hidden>
+        <h2>開始之前</h2>
+        <p>這是教學示範及先導活動，不是已獲倫理審批的研究。你的匿名排序會被儲存，並只用於今日現場分析。請勿輸入姓名、電郵、機構、學生／職員編號，或可識別你或他人的資料。</p>
+      </div>
+    </section>
+
+    <form class="vqs-context" data-vqs-context>
+      <div class="vqs-section-head">
+        <span>1</span>
+        <div data-vqs-lang="en"><h2>Anonymous context</h2><p>These broad categories help us interpret viewpoints without identifying individuals.</p></div>
+        <div data-vqs-lang="zh" lang="zh-Hant" hidden><h2>匿名背景資料</h2><p>這些寬泛類別有助詮釋觀點，不會識別個人。</p></div>
+      </div>
+      <div class="vqs-fields">
+        <label><span>Professional role · 專業角色</span><select name="role" required><option value="">Choose…</option><option>School teacher</option><option>University teacher</option><option>Postgraduate researcher</option><option>Education administrator or professional staff</option><option>Multiple or other education role</option></select></label>
+        <label><span>Education sector · 教育領域</span><select name="sector" required><option value="">Choose…</option><option>Early childhood or primary</option><option>Secondary</option><option>Higher education</option><option>Cross-sector or other</option></select></label>
+        <label><span>Prior GenAI professional development · 過往生成式AI專業發展</span><select name="pdExposure" required><option value="">Choose…</option><option>None</option><option>One session</option><option>Several sessions</option><option>Ongoing or substantial</option></select></label>
+        <label><span>GenAI/agentic-AI experience · 生成式／智能體AI經驗</span><select name="aiExperience" required><option value="">Choose…</option><option>New</option><option>Some experience</option><option>Confident</option><option>Very experienced</option></select></label>
+        <label><span>Workshop code · 工作坊代碼</span><input name="accessCode" autocomplete="off" inputmode="numeric" required /></label>
+      </div>
+    </form>
+
+    <section class="vqs-sort" aria-labelledby="vqs-sort-title">
+      <div class="vqs-section-head">
+        <span>2</span>
+        <div data-vqs-lang="en"><h2 id="vqs-sort-title">Sort all 40 statements</h2><p>Thinking about your experience and professional role as an educator, place every card from strongly disagree (−5) to strongly agree (+5). Select a card and then a space, or drag it. You can move cards at any time.</p></div>
+        <div data-vqs-lang="zh" lang="zh-Hant" hidden><h2>排序全部40項陳述</h2><p>請根據你作為教育工作者的經驗與專業角色，把每張卡從非常不同意（−5）排至非常同意（+5）。先選卡片再選空格，或直接拖曳。你可隨時移動卡片。</p></div>
+      </div>
+
+      <div class="vqs-progress" aria-live="polite"><strong data-vqs-count>0 / 40 placed</strong><span data-vqs-selected>No card selected</span><button type="button" data-vqs-save>Save draft</button><button type="button" data-vqs-reset>Reset sort</button></div>
+
+      <div class="vqs-bank-wrap">
+        <h3>Cards to place · 待排卡片</h3>
+        <div class="vqs-bank" data-vqs-bank aria-label="Unplaced statement cards">
+          {vibeQStatements.map((statement) => (
+            <button class="vqs-card" type="button" draggable="true" data-vqs-card={statement.id} aria-pressed="false">
+              <b>{statement.id}</b><span>{statement.en}</span><small lang="zh-Hant">{statement.zh}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="vqs-grid-scroll" role="region" aria-label="Forced Q sorting grid" tabindex="0">
+        <div class="vqs-grid" data-vqs-grid>
+          {vibeQGrid.map((column) => (
+            <section class="vqs-column" data-score={column.score}>
+              <header><strong>{column.score > 0 ? `+${column.score}` : column.score}</strong><small>{column.score === -5 ? 'Strongly disagree' : column.score === 5 ? 'Strongly agree' : column.score === 0 ? 'Neutral / unsure' : ''}</small></header>
+              <div class="vqs-slots">
+                {Array.from({ length: column.capacity }).map((_, index) => (
+                  <div class="vqs-slot" data-vqs-slot data-score={column.score} role="button" tabindex="0" aria-label={`Empty position ${index + 1} at score ${column.score}`}>Place</div>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+      <p class="vqs-feedback" data-vqs-sort-feedback role="status"></p>
+    </section>
+
+    <section class="vqs-post" aria-labelledby="vqs-post-title">
+      <div class="vqs-section-head"><span>3</span><div data-vqs-lang="en"><h2 id="vqs-post-title">Explain your sort</h2><p>Brief explanations help us interpret the arrangement rather than guessing from scores alone.</p></div><div data-vqs-lang="zh" lang="zh-Hant" hidden><h2>解釋你的排序</h2><p>簡短解釋有助我們詮釋整體排列，而不是只根據分數猜測。</p></div></div>
+      <div class="vqs-post-grid">
+        <label><span>Why did you place the statements at +5? · 為何把這些陳述放在+5？</span><textarea name="positiveReason" maxlength="1200" rows="4" required></textarea></label>
+        <label><span>Why did you place the statements at −5? · 為何把這些陳述放在−5？</span><textarea name="negativeReason" maxlength="1200" rows="4" required></textarea></label>
+        <label><span>Which statement was hardest to place, and why? · 哪項陳述最難排列？為何？</span><textarea name="hardest" maxlength="1200" rows="4" required></textarea></label>
+        <label><span>What important viewpoint or issue is missing? · 還缺少甚麼重要觀點或問題？</span><textarea name="missing" maxlength="1200" rows="4" required></textarea></label>
+      </div>
+    </section>
+
+    <section class="vqs-submit">
+      <label class="vqs-confirm"><input type="checkbox" data-vqs-confirm /> <span>I understand that this is an anonymous teaching demonstration, and I have not entered identifying information. · 我明白這是匿名教學示範，並沒有輸入可識別資料。</span></label>
+      <button type="button" class="vqs-submit-button" data-vqs-submit>Submit anonymous Q sort · 提交匿名Q排序</button>
+      <p data-vqs-submit-status role="status"></p>
+      <p class="vqs-version">Q-set {vibeQSetVersion}</p>
+    </section>
+  </main>
+  <script type="application/json" id="vqs-statements" set:html={JSON.stringify(vibeQStatements)}></script>
+  <script type="application/json" id="vqs-grid-spec" set:html={JSON.stringify(vibeQGrid)}></script>
+  <script>import '../../../../scripts/vibeQSort';</script>
+</BaseLayout>

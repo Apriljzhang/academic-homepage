@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { vibeQSetVersion, vibeQStatements } from '../../../../data/createUseInvestigateQSet';
+import '../../../../styles/vibe-q-sort.css';
+const title = 'Instructor export · Create, Use, Investigate';
+const description = 'Protected export tools for the University of Macau Q sorting teaching demonstration.';
+---
+<BaseLayout {title} {description}>
+  <main class="vqs-page vqs-export" id="main-content">
+    <header class="vqs-header"><a href="/teaching/training/create-use-investigate/" class="vqs-back">← Seminar</a><div><p class="vqs-kicker">Instructor tool · Do not share this page during sorting</p><h1>Q-sort export</h1><p>University of Macau · 30 November 2026</p></div></header>
+    <section class="vqs-notice"><h2>Private export</h2><p>This page never displays combinations of participant context fields. It downloads retained anonymous data for instructor-led analysis. Keep the export code private and store downloaded files securely.</p></section>
+    <section class="vqs-context">
+      <div class="vqs-section-head"><span>1</span><div><h2>Load submissions</h2><p>Enter the instructor export code. Nothing is downloaded until you choose a format.</p></div></div>
+      <div class="vqs-export-access"><label><span>Instructor export code</span><input type="password" autocomplete="off" data-vqs-admin-code /></label><button type="button" class="vqs-submit-button" data-vqs-load>Load count and prepare files</button></div>
+      <p data-vqs-export-status role="status"></p>
+    </section>
+    <section class="vqs-post" data-vqs-downloads hidden>
+      <div class="vqs-section-head"><span>2</span><div><h2>Download analysis package</h2><p data-vqs-export-summary></p></div></div>
+      <div class="vqs-download-grid">
+        <button type="button" data-export="kade">KADE / Ken-Q archive ZIP <small>Direct-import project: name, statements, sorts and pattern</small></button>
+        <button type="button" data-export="statements">Statements TXT <small>English Q set in numbered order</small></button>
+        <button type="button" data-export="wide">Wide transfer CSV <small>Participant ID plus statement 1–40 scores</small></button>
+        <button type="button" data-export="long">Long audit CSV <small>One participant–statement row</small></button>
+        <button type="button" data-export="postsort">Post-sort CSV <small>Context and four explanations</small></button>
+        <button type="button" data-export="backup">Complete JSON backup <small>Versioned raw recovery file</small></button>
+      </div>
+      <p class="vqs-version">Expected Q-set: {vibeQSetVersion}</p>
+    </section>
+    <section class="vqs-submit"><h2>Analysis reminder</h2><p>Analyse correlations among complete Q-sorts (persons), document extraction and rotation decisions, and interpret full factor arrays with post-sort explanations. Do not estimate prevalence or label factors as fixed participant types.</p></section>
+  </main>
+  <script type="application/json" id="vqs-export-statements" set:html={JSON.stringify(vibeQStatements)}></script>
+  <script>import '../../../../scripts/vibeQExport';</script>
+</BaseLayout>
