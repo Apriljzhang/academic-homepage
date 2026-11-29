@@ -32,7 +32,7 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-practices-slide .source-note { margin: .45rem 0 0; }
 .cui-practice-explorer { display: grid; grid-template-columns: minmax(15rem, .78fr) minmax(0, 1.55fr); gap: 1.1rem; align-items: stretch; margin-top: .75rem; }
 .cui-practice-list { display: grid; align-content: start; gap: .36rem; }
-.cui-practice-list button { min-height: 44px; border: 1px solid var(--lesson-line); border-radius: .28rem; padding: .58rem .72rem; background: var(--cui-paper); color: var(--lesson-ink); font: 700 1rem/1.18 var(--cui-font-body); text-align: left; cursor: pointer; }
+.cui-practice-list button { min-height: 44px; border: 1px solid var(--lesson-line); border-radius: .28rem; padding: .58rem .72rem; background: var(--cui-paper); color: var(--lesson-ink); font: 700 1rem/1.18 var(--cui-font-body); text-align: left; white-space: nowrap; cursor: pointer; }
 .cui-practice-list button[aria-pressed="true"] { border: 2px solid var(--lesson-green); padding: calc(.58rem - 1px) calc(.72rem - 1px); background: var(--lesson-soft); color: var(--lesson-green); }
 .cui-practice-list button:focus-visible { outline: 3px solid var(--lesson-green); outline-offset: 2px; }
 .cui-practice-list button:active { transform: translateY(1px); }
@@ -121,6 +121,6 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-builder-status[data-state="error"] { color: var(--cui-error); }
 .cui-builder-status[data-state="success"] { color: var(--cui-success); font-weight: 700; }
 @media (hover: hover) { .cui-builder-field :is(textarea, select):hover { background: var(--lesson-soft); } .cui-builder-actions button:hover { transform: translateY(-1px); } }
-@media (max-width: 850px) { .cui-deck .cui-three, .cui-deck .cui-cycle, .cui-report-map, .cui-sentence-jobs, .cui-deck .cui-analysis-bridge, .cui-reporting-pair, .cui-strategy-grid, .cui-builder-grid, .cui-prompt-workspace { grid-template-columns: 1fr; } .cui-practice-explorer { grid-template-columns: minmax(13rem, .7fr) minmax(0, 1.3fr); } .cui-grid-numbers { grid-template-columns: repeat(5, 1fr); } .cui-finding-explanation { grid-template-columns: 1fr; } .cui-domain-list { grid-template-columns: 1fr; } .cui-manuscript-output { padding: .75rem; } .cui-prompt-field textarea { min-height: 14rem; } }
+@media (max-width: 850px) { .cui-deck .cui-three, .cui-deck .cui-cycle, .cui-report-map, .cui-sentence-jobs, .cui-deck .cui-analysis-bridge, .cui-reporting-pair, .cui-strategy-grid, .cui-builder-grid, .cui-prompt-workspace { grid-template-columns: 1fr; } .cui-practice-explorer { grid-template-columns: minmax(15rem, .7fr) minmax(0, 1.3fr); } .cui-grid-numbers { grid-template-columns: repeat(5, 1fr); } .cui-finding-explanation { grid-template-columns: 1fr; } .cui-domain-list { grid-template-columns: 1fr; } .cui-manuscript-output { padding: .75rem; } .cui-prompt-field textarea { min-height: 14rem; } }
 @media (max-width: 680px) { .cui-practice-explorer { grid-template-columns: 1fr; } .cui-practice-detail { min-height: 0; } }
 @media print { .cui-access { display: none !important; } }
