@@ -67,6 +67,8 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-manuscript-output .cui-array-table td:nth-child(3), .cui-manuscript-output .cui-array-table td:nth-child(4) { font-weight: 700; }
 .cui-manuscript-output .cui-attention-row td { font-style: italic; }
 .cui-table-note { margin: .55rem 0 0; color: #000; font-size: .9rem; }
+.cui-report-highlight { padding: .08rem .24rem; background: #dff2e4; color: #000; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cui-report-highlight strong { color: #0f4a32; }
 .cui-score-chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .65rem 0; }
 .cui-score-chain article { padding: .65rem .7rem; border-top: 3px solid #1f6b45; background: rgba(255,255,255,.56); }
 .cui-score-chain strong, .cui-score-chain span { display: block; }
