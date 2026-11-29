@@ -67,6 +67,13 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-manuscript-output .cui-array-table td:nth-child(3), .cui-manuscript-output .cui-array-table td:nth-child(4) { font-weight: 700; }
 .cui-manuscript-output .cui-attention-row td { font-style: italic; }
 .cui-table-note { margin: .55rem 0 0; color: #000; font-size: .9rem; }
+.cui-score-chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .65rem 0; }
+.cui-score-chain article { padding: .65rem .7rem; border-top: 3px solid #1f6b45; background: rgba(255,255,255,.56); }
+.cui-score-chain strong, .cui-score-chain span { display: block; }
+.cui-score-chain strong { color: #0f4a32; font-size: 1.04rem; }
+.cui-score-chain span { margin-top: .28rem; font-size: .9rem; line-height: 1.36; }
+.cui-score-example { margin: .65rem 0; padding: .8rem 1rem; }
+.cui-score-example figcaption { font-size: .92rem; }
 .cui-finding-explanation { display: grid; grid-template-columns: 10rem 1fr; gap: .45rem 1rem; margin-top: .7rem; }
 .cui-finding-explanation strong { color: #0f4a32; }
 .cui-finding-explanation p { margin: 0; }
@@ -88,6 +95,38 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-reporting-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .cui-reporting-pair h3 { margin: 0 0 .5rem; }
 .cui-results-compact { padding: .8rem .9rem; font-size: .92rem; line-height: 1.5; }
+.cui-example-label { display: inline-block; margin: 0 0 .55rem; padding: .28rem .5rem; border-radius: .2rem; background: #1f6b45; color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.cui-report-example h2 { margin-bottom: .35rem; }
+.cui-report-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .18rem .8rem; margin: 0 0 .55rem; padding-left: 1.15rem; font-size: .84rem; line-height: 1.28; }
+.cui-report-stats li::marker { color: #1f6b45; }
+.cui-next-viewpoints { margin: .45rem 0 0; font-size: .84rem; line-height: 1.35; }
+.cui-report-example .source-note { margin-top: .45rem; font-size: .76rem; line-height: 1.3; }
+.cui-example-heading { display: flex; gap: .75rem; align-items: center; margin: 0 0 .55rem; }
+.cui-example-heading .cui-example-label { flex: 0 0 auto; margin: 0; }
+.cui-stats-line { margin: 0; font-size: .78rem; line-height: 1.32; }
+.cui-report-example .cui-reporting-pair { gap: .8rem; }
+.cui-report-example .cui-results-compact { padding: .65rem .75rem; font-size: .82rem; line-height: 1.38; }
+.cui-report-example .cui-next-viewpoints { margin-top: .35rem; }
+.cui-deck .slide[data-title="Review loadings and flags"] h2,
+.cui-deck .slide[data-title="Read z-scores and factor arrays"] h2,
+.cui-deck .slide[data-title="Distinguishing and consensus evidence"] h2,
+.cui-deck .slide[data-title="Report the analysis and findings"] h2 { margin-bottom: .3rem; font-size: clamp(1.8rem, 3vw, 2.3rem); }
+.cui-deck .slide[data-title="Review loadings and flags"] .slide-header,
+.cui-deck .slide[data-title="Read z-scores and factor arrays"] .slide-header,
+.cui-deck .slide[data-title="Distinguishing and consensus evidence"] .slide-header,
+.cui-deck .slide[data-title="Report the analysis and findings"] .slide-header { margin-bottom: .55rem; }
+.cui-deck .slide[data-title="Review loadings and flags"] .cui-manuscript-output,
+.cui-deck .slide[data-title="Read z-scores and factor arrays"] .cui-manuscript-output,
+.cui-deck .slide[data-title="Distinguishing and consensus evidence"] .cui-manuscript-output { margin: .45rem 0; padding: .65rem .85rem; }
+.cui-deck .slide[data-title="Review loadings and flags"] .q-takeaway,
+.cui-deck .slide[data-title="Read z-scores and factor arrays"] .q-takeaway { margin-top: .35rem; padding: .55rem .7rem; font-size: .84rem; line-height: 1.35; }
+.cui-deck .slide[data-title="Distinguishing and consensus evidence"] .cui-table-note { font-size: .82rem; line-height: 1.35; }
+.cui-deck .slide[data-title="Read z-scores and factor arrays"] .cui-score-chain { margin: .35rem 0; }
+.cui-deck .slide[data-title="Read z-scores and factor arrays"] .cui-score-chain article { padding: .42rem .58rem; }
+.cui-deck .slide[data-title="Read z-scores and factor arrays"] .cui-score-chain span { margin-top: .2rem; font-size: .82rem; line-height: 1.25; }
+.cui-deck .slide[data-title="Read z-scores and factor arrays"] .cui-score-example figcaption { margin-bottom: .4rem; }
+.cui-deck .slide[data-title="Report the analysis and findings"] .cui-results-compact { font-size: .78rem; line-height: 1.32; }
+.cui-deck .slide[data-title="Report the analysis and findings"] .source-note { font-size: .69rem; line-height: 1.22; }
 .cui-framework-models { margin-top: 1rem; }
 .cui-framework-models .framework-section { margin: .6rem 0; }
 .cui-framework-models :is(.scenario-prompts, .strategy-application) { display: none; }
@@ -127,7 +166,7 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-builder-status[data-state="error"] { color: var(--cui-error); }
 .cui-builder-status[data-state="success"] { color: var(--cui-success); font-weight: 700; }
 @media (hover: hover) { .cui-builder-field :is(textarea, select):hover { background: var(--lesson-soft); } .cui-builder-actions button:hover { transform: translateY(-1px); } }
-@media (max-width: 850px) { .cui-deck .cui-three, .cui-deck .cui-cycle, .cui-report-map, .cui-sentence-jobs, .cui-deck .cui-analysis-bridge, .cui-reporting-pair, .cui-strategy-grid, .cui-builder-grid, .cui-prompt-workspace { grid-template-columns: 1fr; } .cui-practice-explorer { grid-template-columns: minmax(15rem, .7fr) minmax(0, 1.3fr); } .cui-grid-numbers { grid-template-columns: repeat(5, 1fr); } .cui-finding-explanation { grid-template-columns: 1fr; } .cui-domain-list { grid-template-columns: 1fr; } .cui-manuscript-output { padding: .75rem; } .cui-prompt-field textarea { min-height: 14rem; } }
+@media (max-width: 850px) { .cui-deck .cui-three, .cui-deck .cui-cycle, .cui-report-map, .cui-score-chain, .cui-sentence-jobs, .cui-deck .cui-analysis-bridge, .cui-reporting-pair, .cui-strategy-grid, .cui-builder-grid, .cui-prompt-workspace { grid-template-columns: 1fr; } .cui-practice-explorer { grid-template-columns: minmax(15rem, .7fr) minmax(0, 1.3fr); } .cui-grid-numbers { grid-template-columns: repeat(5, 1fr); } .cui-finding-explanation { grid-template-columns: 1fr; } .cui-domain-list { grid-template-columns: 1fr; } .cui-manuscript-output { padding: .75rem; } .cui-prompt-field textarea { min-height: 14rem; } }
 @media (max-width: 720px) { .cui-deck .cui-kade-steps { grid-template-columns: 1fr; } }
 @media (max-width: 680px) { .cui-practice-explorer { grid-template-columns: 1fr; } .cui-practice-detail { min-height: 0; } }
 @media print { .cui-access { display: none !important; } }
