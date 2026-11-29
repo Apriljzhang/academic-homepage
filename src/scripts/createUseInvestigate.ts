@@ -19,6 +19,20 @@ document.querySelector('[data-overview]')?.addEventListener('click', () => overv
 document.querySelector('[data-fullscreen]')?.addEventListener('click', () => { const result = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); void result.catch(() => {}); });
 try { if (sessionStorage.getItem(accessKey) === 'yes') unlock(); } catch {}
 
+document.querySelectorAll<HTMLButtonElement>('[data-cui-flip-card]').forEach((button) => {
+  const front = button.querySelector<HTMLElement>('[data-card-front]');
+  const back = button.querySelector<HTMLElement>('[data-card-back]');
+  const update = (flipped: boolean) => {
+    button.setAttribute('aria-pressed', String(flipped));
+    front?.setAttribute('aria-hidden', String(flipped));
+    back?.setAttribute('aria-hidden', String(!flipped));
+    const action = flipped ? button.dataset.hideLabel : button.dataset.showLabel;
+    button.setAttribute('aria-label', `${button.dataset.cardName}. ${action}`);
+  };
+  update(false);
+  button.addEventListener('click', () => update(button.getAttribute('aria-pressed') !== 'true'));
+});
+
 type BuilderField = HTMLTextAreaElement | HTMLSelectElement;
 type BuilderLanguage = 'en' | 'zh';
 type BuilderKey = 'learners' | 'topic' | 'target' | 'challenge' | 'strategy' | 'evidence' | 'feedback' | 'nextAction';

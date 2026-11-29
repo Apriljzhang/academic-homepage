@@ -1,7 +1,7 @@
 /* Hallmark · macrostructure: guided seminar arc · genre: educational slide deck · tone: editorial-instructional · anchor: forest green · contrast: pass · slop: pass */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 */
 html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
-.cui-deck { --cui-paper: #fff; --cui-error: #9b432a; --cui-error-soft: #fff8f5; --cui-success: var(--lesson-green); --cui-font-body: 'Source Sans 3', Arial, sans-serif; --cui-font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.cui-deck { --cui-paper: #fff; --cui-error: #9b432a; --cui-error-soft: #fff8f5; --cui-success: var(--lesson-green); --cui-font-display: 'Source Serif 4', Georgia, serif; --cui-font-body: 'Source Sans 3', Arial, sans-serif; --cui-font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --cui-dur-flip: 320ms; --cui-ease-out: cubic-bezier(.2, .75, .25, 1); }
 .cui-deck .slide { display: none; }
 .cui-deck .slide.is-active { display: block; }
 .cui-deck .cui-three { grid-template-columns: repeat(3, 1fr); }
@@ -28,6 +28,25 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-strategy-grid article { padding: .65rem .75rem; border-top: 2px solid #bad8c5; background: rgba(255,255,255,.45); }
 .cui-strategy-grid h3 { margin: 0 0 .35rem; font-size: 1.08rem; }
 .cui-strategy-grid p { margin: 0 0 .35rem; font-size: .91rem; line-height: 1.38; }
+.cui-practices-slide .slide-header { margin-bottom: .8rem; }
+.cui-practices-slide h2 { min-width: 0; max-width: 44ch; margin-bottom: .35rem; font-size: clamp(1.8rem, 3vw, 2.7rem); overflow-wrap: anywhere; }
+.cui-practices-slide .lead.small { margin: 0 0 .55rem; font-size: 1rem; }
+.cui-practices-slide .source-note { margin: .45rem 0 0; }
+.cui-flip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+.cui-flip-card { position: relative; min-width: 0; height: 7.8rem; border: 0; padding: 0; background: transparent; color: var(--lesson-ink); font-family: var(--cui-font-body); text-align: left; perspective: 50rem; cursor: pointer; }
+.cui-flip-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform var(--cui-dur-flip) var(--cui-ease-out); }
+.cui-flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .28rem; overflow: hidden; border: 1px solid var(--lesson-line); border-radius: .35rem; padding: .62rem .7rem; backface-visibility: hidden; background: var(--cui-paper); }
+.cui-flip-front { border-top: 3px solid var(--lesson-green); justify-content: center; }
+.cui-flip-front strong { font: 600 1.08rem/1.15 var(--cui-font-display); }
+.cui-flip-front span { color: var(--lesson-muted); font-size: .84rem; line-height: 1.25; }
+.cui-flip-face small { margin-top: auto; color: var(--lesson-green); font-size: .7rem; font-weight: 700; line-height: 1.2; }
+.cui-flip-back { transform: rotateY(180deg); justify-content: center; background: var(--lesson-soft); }
+.cui-flip-back span { font-size: .76rem; line-height: 1.23; }
+.cui-flip-back b { color: var(--lesson-green); }
+.cui-flip-card[aria-pressed="true"] .cui-flip-inner { transform: rotateY(180deg); }
+.cui-flip-card:active .cui-flip-face { background: var(--lesson-soft); }
+.cui-flip-card:disabled { opacity: .55; cursor: not-allowed; }
+@media (hover: hover) { .cui-flip-card:hover .cui-flip-face { border-color: var(--lesson-green); } }
 .cui-traffic-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; padding: 0; list-style: none; }
 .cui-traffic-flow li { padding: .75rem; border-top: 3px solid #1f6b45; background: rgba(255,255,255,.55); }
 .cui-traffic-flow strong, .cui-traffic-flow span { display: block; }
@@ -108,5 +127,6 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-builder-status[data-state="error"] { color: var(--cui-error); }
 .cui-builder-status[data-state="success"] { color: var(--cui-success); font-weight: 700; }
 @media (hover: hover) { .cui-builder-field :is(textarea, select):hover { background: var(--lesson-soft); } .cui-builder-actions button:hover { transform: translateY(-1px); } }
-@media (max-width: 850px) { .cui-deck .cui-three, .cui-deck .cui-cycle, .cui-demo, .cui-report-map, .cui-sentence-jobs, .cui-deck .cui-analysis-bridge, .cui-reporting-pair, .cui-framework-strip, .cui-strategy-grid, .cui-traffic-flow, .cui-builder-grid, .cui-prompt-workspace { grid-template-columns: 1fr; } .cui-grid-numbers { grid-template-columns: repeat(5, 1fr); } .cui-finding-explanation { grid-template-columns: 1fr; } .cui-domain-list { grid-template-columns: 1fr; } .cui-manuscript-output { padding: .75rem; } .cui-prompt-field textarea { min-height: 14rem; } }
+@media (max-width: 850px) { .cui-deck .cui-three, .cui-deck .cui-cycle, .cui-demo, .cui-report-map, .cui-sentence-jobs, .cui-deck .cui-analysis-bridge, .cui-reporting-pair, .cui-framework-strip, .cui-strategy-grid, .cui-traffic-flow, .cui-builder-grid, .cui-prompt-workspace { grid-template-columns: 1fr; } .cui-flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cui-grid-numbers { grid-template-columns: repeat(5, 1fr); } .cui-finding-explanation { grid-template-columns: 1fr; } .cui-domain-list { grid-template-columns: 1fr; } .cui-manuscript-output { padding: .75rem; } .cui-prompt-field textarea { min-height: 14rem; } }
+@media (max-width: 560px) { .cui-flip-grid { grid-template-columns: 1fr; } .cui-flip-card { height: 8.2rem; } }
 @media print { .cui-access { display: none !important; } }
