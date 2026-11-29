@@ -1,3 +1,5 @@
+/* Hallmark · macrostructure: guided seminar arc · genre: educational slide deck · tone: editorial-instructional · anchor: forest green · contrast: pass · slop: pass */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 */
 .cui-deck .slide { display: none; }
 .cui-deck .slide.is-active { display: block; }
 .cui-deck .cui-three { grid-template-columns: repeat(3, 1fr); }
@@ -44,8 +46,16 @@
 .cui-viewpoints article p { margin-bottom: .55rem; }
 .cui-results-prose { padding: 1rem 1.1rem; border-left: 4px solid #1f6b45; background: #fff; color: #000; font: 1rem/1.65 "Times New Roman", Times, serif; }
 .cui-results-prose p { margin: 0; }
+.cui-compact-list { margin: .5rem 0 0; padding-left: 1.25rem; list-style: decimal; }
+.cui-compact-list li { margin: 0 0 .5rem; }
+.cui-compact-list li::marker { color: #1f6b45; font-weight: 700; }
+.cui-deck .cui-analysis-bridge { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: .8rem 0; gap: .6rem 1rem; }
+.cui-deck .cui-analysis-bridge li { padding: .5rem 0; font-size: 1rem; }
+.cui-reporting-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cui-reporting-pair h3 { margin: 0 0 .5rem; }
+.cui-results-compact { padding: .8rem .9rem; font-size: .92rem; line-height: 1.5; }
 .cui-sentence-jobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; margin: .75rem 0; }
 .cui-sentence-jobs span { padding-top: .5rem; border-top: 2px solid #bad8c5; }
 .cui-sentence-jobs strong { display: block; color: #0f4a32; }
-@media (max-width: 850px) { .cui-deck .cui-three, .cui-deck .cui-cycle, .cui-demo, .cui-report-map, .cui-sentence-jobs { grid-template-columns: 1fr; } .cui-grid-numbers { grid-template-columns: repeat(6, 1fr); } .cui-finding-explanation { grid-template-columns: 1fr; } .cui-manuscript-output { padding: .75rem; } }
+@media (max-width: 850px) { .cui-deck .cui-three, .cui-deck .cui-cycle, .cui-demo, .cui-report-map, .cui-sentence-jobs, .cui-deck .cui-analysis-bridge, .cui-reporting-pair { grid-template-columns: 1fr; } .cui-grid-numbers { grid-template-columns: repeat(6, 1fr); } .cui-finding-explanation { grid-template-columns: 1fr; } .cui-manuscript-output { padding: .75rem; } }
 @media print { .cui-access { display: none !important; } }
