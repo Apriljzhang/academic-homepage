@@ -45,24 +45,57 @@ const description = 'Anonymous bilingual Q sorting activity on generative-AI pro
       </div>
     </form>
 
-    <section class="vqs-sort" aria-labelledby="vqs-sort-title">
+    <section class="vqs-presort" aria-labelledby="vqs-presort-title">
       <div class="vqs-section-head">
         <span>2</span>
-        <div data-vqs-lang="en"><h2 id="vqs-sort-title">Sort all 40 statements</h2><p>Thinking about your experience and professional role as an educator, place every card from strongly disagree (−5) to strongly agree (+5). Select a card and then a space, or drag it. You can move cards at any time.</p></div>
-        <div data-vqs-lang="zh" lang="zh-Hant" hidden><h2>排序全部40項陳述</h2><p>請根據你作為教育工作者的經驗與專業角色，把每張卡從非常不同意（−5）排至非常同意（+5）。先選卡片再選空格，或直接拖曳。你可隨時移動卡片。</p></div>
+        <div data-vqs-lang="en"><h2 id="vqs-presort-title">First, make three piles</h2><p>Read every statement and place it in <strong>disagree</strong>, <strong>unsure or neutral</strong>, or <strong>agree</strong>. Drag a card to a pile, or select the card and then select a pile.</p></div>
+        <div data-vqs-lang="zh" lang="zh-Hant" hidden><h2>首先，把陳述分成三組</h2><p>閱讀每項陳述，然後放入<strong>不同意</strong>、<strong>不確定或中立</strong>，或<strong>同意</strong>。把卡片拖入一組，或先選卡片再選一組。</p></div>
       </div>
 
-      <div class="vqs-progress" aria-live="polite"><strong data-vqs-count>0 / 40 placed</strong><span data-vqs-selected>No card selected</span><button type="button" data-vqs-save>Save draft</button><button type="button" data-vqs-reset>Reset sort</button></div>
+      <div class="vqs-progress" aria-live="polite"><strong data-vqs-presort-count>0 / 40 categorised</strong><span data-vqs-selected>No card selected</span><button type="button" data-vqs-save>Save draft</button><button type="button" data-vqs-reset>Reset sort</button></div>
 
       <div class="vqs-bank-wrap">
-        <h3>Cards to place · 待排卡片</h3>
-        <div class="vqs-bank" data-vqs-bank aria-label="Unplaced statement cards">
+        <h3>Statements not yet categorised · 尚未分類的陳述</h3>
+        <div class="vqs-bank" data-vqs-bank aria-label="Uncategorised statement cards">
           {vibeQStatements.map((statement) => (
             <button class="vqs-card" type="button" draggable="true" data-vqs-card={statement.id} aria-pressed="false">
               <b>{statement.id}</b><span>{statement.en}</span><small lang="zh-Hant">{statement.zh}</small>
             </button>
           ))}
         </div>
+      </div>
+
+      <div class="vqs-piles" aria-label="Three pre-sorting piles">
+        <section class="vqs-pile vqs-pile-negative" data-vqs-pile="negative" role="button" tabindex="0" aria-label="Disagree pile">
+          <header><span aria-hidden="true">👎</span><div><h3>Disagree · 不同意</h3><small data-vqs-pile-count="negative">0 statements</small></div></header>
+          <div class="vqs-pile-cards" data-vqs-pile-cards="negative"></div>
+        </section>
+        <section class="vqs-pile vqs-pile-neutral" data-vqs-pile="neutral" role="button" tabindex="0" aria-label="Unsure or neutral pile">
+          <header><span aria-hidden="true">❓</span><div><h3>Unsure / neutral · 不確定／中立</h3><small data-vqs-pile-count="neutral">0 statements</small></div></header>
+          <div class="vqs-pile-cards" data-vqs-pile-cards="neutral"></div>
+        </section>
+        <section class="vqs-pile vqs-pile-positive" data-vqs-pile="positive" role="button" tabindex="0" aria-label="Agree pile">
+          <header><span aria-hidden="true">👍</span><div><h3>Agree · 同意</h3><small data-vqs-pile-count="positive">0 statements</small></div></header>
+          <div class="vqs-pile-cards" data-vqs-pile-cards="positive"></div>
+        </section>
+      </div>
+      <p class="vqs-feedback" data-vqs-presort-feedback role="status"></p>
+      <button type="button" class="vqs-continue" data-vqs-continue disabled>Continue to the Q-sort grid · 繼續至Q排序圖</button>
+    </section>
+
+    <section class="vqs-sort" aria-labelledby="vqs-sort-title" data-vqs-grid-stage hidden>
+      <div class="vqs-section-head">
+        <span>3</span>
+        <div data-vqs-lang="en"><h2 id="vqs-sort-title">Now rank the statements in the Q-sort grid</h2><p>Work from the three piles and place every card from strongly disagree (−5) to strongly agree (+5). When you insert a card into an occupied position, the cards below it move down automatically.</p></div>
+        <div data-vqs-lang="zh" lang="zh-Hant" hidden><h2>現在把陳述排列到Q排序圖中</h2><p>從三組陳述開始，把每張卡從非常不同意（−5）排至非常同意（+5）。把卡片插入已有卡片的位置時，下面的卡片會自動向下移動。</p></div>
+      </div>
+
+      <div class="vqs-progress" aria-live="polite"><strong data-vqs-count>0 / 40 placed</strong><span>Drag from any pile, or select a card and then a position.</span><button type="button" data-vqs-edit-presort>Restart grid from the three piles</button></div>
+
+      <div class="vqs-piles vqs-piles-compact" aria-label="Pre-sorted statement piles">
+        <section class="vqs-pile vqs-pile-negative" data-vqs-grid-pile="negative" role="button" tabindex="0" aria-label="Disagree pile"><header><span aria-hidden="true">👎</span><div><h3>Disagree · 不同意</h3><small data-vqs-grid-pile-count="negative">0 waiting</small></div></header><div class="vqs-pile-cards" data-vqs-grid-pile-cards="negative"></div></section>
+        <section class="vqs-pile vqs-pile-neutral" data-vqs-grid-pile="neutral" role="button" tabindex="0" aria-label="Unsure or neutral pile"><header><span aria-hidden="true">❓</span><div><h3>Unsure / neutral · 不確定／中立</h3><small data-vqs-grid-pile-count="neutral">0 waiting</small></div></header><div class="vqs-pile-cards" data-vqs-grid-pile-cards="neutral"></div></section>
+        <section class="vqs-pile vqs-pile-positive" data-vqs-grid-pile="positive" role="button" tabindex="0" aria-label="Agree pile"><header><span aria-hidden="true">👍</span><div><h3>Agree · 同意</h3><small data-vqs-grid-pile-count="positive">0 waiting</small></div></header><div class="vqs-pile-cards" data-vqs-grid-pile-cards="positive"></div></section>
       </div>
 
       <div class="vqs-grid-scroll" role="region" aria-label="Forced Q sorting grid" tabindex="0">
@@ -72,7 +105,7 @@ const description = 'Anonymous bilingual Q sorting activity on generative-AI pro
               <header><strong>{column.score > 0 ? `+${column.score}` : column.score}</strong><small>{column.score === -5 ? 'Strongly disagree' : column.score === 5 ? 'Strongly agree' : column.score === 0 ? 'Neutral / unsure' : ''}</small></header>
               <div class="vqs-slots">
                 {Array.from({ length: column.capacity }).map((_, index) => (
-                  <div class="vqs-slot" data-vqs-slot data-score={column.score} role="button" tabindex="0" aria-label={`Empty position ${index + 1} at score ${column.score}`}>Place</div>
+                  <div class="vqs-slot" data-vqs-slot data-score={column.score} data-slot-index={index} role="button" tabindex="0" aria-label={`Position ${index + 1} at score ${column.score}`}>Place</div>
                 ))}
               </div>
             </section>
@@ -83,7 +116,7 @@ const description = 'Anonymous bilingual Q sorting activity on generative-AI pro
     </section>
 
     <section class="vqs-post" aria-labelledby="vqs-post-title">
-      <div class="vqs-section-head"><span>3</span><div data-vqs-lang="en"><h2 id="vqs-post-title">Explain your sort</h2><p>Brief explanations help us interpret the arrangement rather than guessing from scores alone.</p></div><div data-vqs-lang="zh" lang="zh-Hant" hidden><h2>解釋你的排序</h2><p>簡短解釋有助我們詮釋整體排列，而不是只根據分數猜測。</p></div></div>
+      <div class="vqs-section-head"><span>4</span><div data-vqs-lang="en"><h2 id="vqs-post-title">Explain your sort</h2><p>Brief explanations help us interpret the arrangement rather than guessing from scores alone.</p></div><div data-vqs-lang="zh" lang="zh-Hant" hidden><h2>解釋你的排序</h2><p>簡短解釋有助我們詮釋整體排列，而不是只根據分數猜測。</p></div></div>
       <div class="vqs-post-grid">
         <label><span>Why did you place the statements at +5? · 為何把這些陳述放在+5？</span><textarea name="positiveReason" maxlength="1200" rows="4" required></textarea></label>
         <label><span>Why did you place the statements at −5? · 為何把這些陳述放在−5？</span><textarea name="negativeReason" maxlength="1200" rows="4" required></textarea></label>
@@ -100,6 +133,5 @@ const description = 'Anonymous bilingual Q sorting activity on generative-AI pro
     </section>
   </main>
   <script type="application/json" id="vqs-statements" set:html={JSON.stringify(vibeQStatements)}></script>
-  <script type="application/json" id="vqs-grid-spec" set:html={JSON.stringify(vibeQGrid)}></script>
   <script>import '../../../../scripts/vibeQSort';</script>
 </BaseLayout>
