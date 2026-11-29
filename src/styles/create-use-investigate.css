@@ -77,6 +77,12 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-compact-list { margin: .5rem 0 0; padding-left: 1.25rem; list-style: decimal; }
 .cui-compact-list li { margin: 0 0 .5rem; }
 .cui-compact-list li::marker { color: #1f6b45; font-weight: 700; }
+.cui-deck .cui-kade-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem .8rem; margin: .55rem 0; padding: 0; list-style: none; }
+.cui-deck .cui-kade-steps li { display: block; min-width: 0; padding: .42rem .55rem; border: 1px solid #bad8c5; border-radius: .35rem; font-size: .86rem; line-height: 1.3; }
+.cui-deck .cui-kade-steps strong, .cui-deck .cui-kade-steps span { display: block; width: auto; max-width: none; }
+.cui-deck .cui-kade-steps strong { color: #0f4a32; font-size: .92rem; }
+.cui-deck .cui-kade-steps span { margin-top: .14rem; }
+.cui-deck .cui-kade-steps + .cui-actions { margin-top: .5rem; }
 .cui-deck .cui-analysis-bridge { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: .8rem 0; gap: .6rem 1rem; }
 .cui-deck .cui-analysis-bridge li { padding: .5rem 0; font-size: 1rem; }
 .cui-reporting-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -122,5 +128,6 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-builder-status[data-state="success"] { color: var(--cui-success); font-weight: 700; }
 @media (hover: hover) { .cui-builder-field :is(textarea, select):hover { background: var(--lesson-soft); } .cui-builder-actions button:hover { transform: translateY(-1px); } }
 @media (max-width: 850px) { .cui-deck .cui-three, .cui-deck .cui-cycle, .cui-report-map, .cui-sentence-jobs, .cui-deck .cui-analysis-bridge, .cui-reporting-pair, .cui-strategy-grid, .cui-builder-grid, .cui-prompt-workspace { grid-template-columns: 1fr; } .cui-practice-explorer { grid-template-columns: minmax(15rem, .7fr) minmax(0, 1.3fr); } .cui-grid-numbers { grid-template-columns: repeat(5, 1fr); } .cui-finding-explanation { grid-template-columns: 1fr; } .cui-domain-list { grid-template-columns: 1fr; } .cui-manuscript-output { padding: .75rem; } .cui-prompt-field textarea { min-height: 14rem; } }
+@media (max-width: 720px) { .cui-deck .cui-kade-steps { grid-template-columns: 1fr; } }
 @media (max-width: 680px) { .cui-practice-explorer { grid-template-columns: 1fr; } .cui-practice-detail { min-height: 0; } }
 @media print { .cui-access { display: none !important; } }
