@@ -14,12 +14,15 @@ const gridStage = document.querySelector<HTMLElement>('[data-vqs-grid-stage]');
 const continueButton = document.querySelector<HTMLButtonElement>('[data-vqs-continue]');
 const count = document.querySelector<HTMLElement>('[data-vqs-count]');
 const presortCount = document.querySelector<HTMLElement>('[data-vqs-presort-count]');
+const cardProgress = document.querySelector<HTMLElement>('[data-vqs-card-progress]');
 const selectedLabel = document.querySelector<HTMLElement>('[data-vqs-selected]');
+const undoButton = document.querySelector<HTMLButtonElement>('[data-vqs-undo]');
 const presortFeedback = document.querySelector<HTMLElement>('[data-vqs-presort-feedback]');
 const sortFeedback = document.querySelector<HTMLElement>('[data-vqs-sort-feedback]');
 const submitStatus = document.querySelector<HTMLElement>('[data-vqs-submit-status]');
 let selectedCard: HTMLElement | null = null;
 let draggedCard: HTMLElement | null = null;
+const classificationHistory: number[] = [];
 
 const cards = () => Array.from(document.querySelectorAll<HTMLElement>('[data-vqs-card]'));
 const slots = () => Array.from(document.querySelectorAll<HTMLElement>('[data-vqs-slot]'));
@@ -59,16 +62,16 @@ function updateProgress() {
   const categorised = cards().filter((card) => categories.includes(card.dataset.vqsCategory as Category)).length;
   const placed = slots().filter((slot) => slot.querySelector('[data-vqs-card]')).length;
   if (presortCount) presortCount.textContent = `${categorised} / ${statements.length} categorised`;
+  if (cardProgress) cardProgress.textContent = categorised === statements.length ? 'All 40 cards categorised' : `Card ${categorised + 1} of ${statements.length}`;
   if (count) count.textContent = `${placed} / ${statements.length} placed`;
   categories.forEach((category) => {
-    const total = cards().filter((card) => card.dataset.vqsCategory === category).length;
     const waiting = cards().filter((card) => card.dataset.vqsCategory === category && !card.closest('[data-vqs-slot]')).length;
-    const presortLabel = document.querySelector<HTMLElement>(`[data-vqs-pile-count="${category}"]`);
     const gridLabel = document.querySelector<HTMLElement>(`[data-vqs-grid-pile-count="${category}"]`);
-    if (presortLabel) presortLabel.textContent = `${total} categorised`;
     if (gridLabel) gridLabel.textContent = `${waiting} waiting`;
   });
   if (continueButton) continueButton.disabled = categorised !== statements.length;
+  if (undoButton) undoButton.disabled = classificationHistory.length === 0 || !gridStage?.hasAttribute('hidden');
+  document.querySelectorAll<HTMLButtonElement>('[data-vqs-classify]').forEach((button) => { button.disabled = categorised === statements.length; });
   if (presortFeedback) presortFeedback.textContent = categorised === statements.length ? 'All statements are in three piles. Continue to the Q-sort grid.' : '';
   if (sortFeedback) sortFeedback.textContent = placed === statements.length ? 'All cards are placed. Review the extremes before submitting.' : '';
 }
@@ -135,23 +138,50 @@ function openGrid(scroll = true) {
 function restartGridFromPiles() {
   if (slots().some((slot) => slot.querySelector('[data-vqs-card]')) && !window.confirm('Return all grid cards to the three piles and restart the grid?')) return;
   categories.forEach((category) => {
-    const target = pileCards(category, 'presort');
+    const target = pileCards(category, 'grid');
     cards().filter((card) => card.dataset.vqsCategory === category).forEach((card) => target?.append(card));
   });
   slots().forEach(resetSlot);
-  gridStage?.setAttribute('hidden', '');
-  document.querySelector('.vqs-presort')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  gridStage?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   setSelected(null);
   updateProgress();
   saveDraft(false);
 }
 
+function classifyCurrent(category: Category) {
+  const card = bank?.querySelector<HTMLElement>('[data-vqs-card]');
+  if (!card || !gridStage?.hasAttribute('hidden')) return;
+  classificationHistory.push(Number(card.dataset.vqsCard));
+  moveToCategory(card, category, 'presort');
+}
+
+function undoClassification() {
+  const id = classificationHistory.pop();
+  if (id === undefined || !gridStage?.hasAttribute('hidden')) return;
+  const card = document.querySelector<HTMLElement>(`[data-vqs-card="${id}"]`);
+  if (!card) return;
+  returnToBank(card);
+  bank?.prepend(card);
+  if (presortFeedback) presortFeedback.textContent = `Card ${id} returned for another choice.`;
+  updateProgress();
+}
+
 cards().forEach((card) => {
   card.addEventListener('click', (event) => {
     event.stopPropagation();
+    if (gridStage?.hasAttribute('hidden')) return;
+    const occupiedSlot = card.closest<HTMLElement>('[data-vqs-slot]');
+    if (selectedCard && selectedCard !== card && occupiedSlot) {
+      placeCard(selectedCard, occupiedSlot);
+      return;
+    }
     setSelected(selectedCard === card ? null : card);
   });
-  card.addEventListener('dragstart', () => { draggedCard = card; card.classList.add('is-dragging'); });
+  card.addEventListener('dragstart', (event) => {
+    if (gridStage?.hasAttribute('hidden')) { event.preventDefault(); return; }
+    draggedCard = card;
+    card.classList.add('is-dragging');
+  });
   card.addEventListener('dragend', () => {
     draggedCard = null;
     card.classList.remove('is-dragging');
@@ -159,15 +189,13 @@ cards().forEach((card) => {
   });
   card.addEventListener('dblclick', () => {
     const category = card.dataset.vqsCategory as Category | undefined;
-    if (!category || gridStage?.hasAttribute('hidden')) returnToBank(card);
-    else moveToCategory(card, category, 'grid');
+    if (category && !gridStage?.hasAttribute('hidden')) moveToCategory(card, category, 'grid');
   });
 });
 
-document.querySelectorAll<HTMLElement>('[data-vqs-pile], [data-vqs-grid-pile]').forEach((pile) => {
-  const category = (pile.dataset.vqsPile || pile.dataset.vqsGridPile) as Category;
-  const stage = pile.hasAttribute('data-vqs-grid-pile') ? 'grid' : 'presort';
-  const placeSelected = () => { if (selectedCard) moveToCategory(selectedCard, category, stage); };
+document.querySelectorAll<HTMLElement>('[data-vqs-grid-pile]').forEach((pile) => {
+  const category = pile.dataset.vqsGridPile as Category;
+  const placeSelected = () => { if (selectedCard) moveToCategory(selectedCard, category, 'grid'); };
   pile.addEventListener('click', placeSelected);
   pile.addEventListener('keydown', (event) => { if ((event.key === 'Enter' || event.key === ' ') && selectedCard) { event.preventDefault(); placeSelected(); } });
   pile.addEventListener('dragover', (event) => { event.preventDefault(); pile.classList.add('is-over'); });
@@ -183,8 +211,29 @@ slots().forEach((slot) => {
   slot.addEventListener('drop', (event) => { event.preventDefault(); slot.classList.remove('is-over'); if (draggedCard) placeCard(draggedCard, slot); });
 });
 
-bank?.addEventListener('dragover', (event) => { if (gridStage?.hasAttribute('hidden')) event.preventDefault(); });
-bank?.addEventListener('drop', (event) => { event.preventDefault(); if (draggedCard && gridStage?.hasAttribute('hidden')) returnToBank(draggedCard); });
+document.querySelectorAll<HTMLButtonElement>('[data-vqs-classify]').forEach((button) => {
+  button.addEventListener('click', () => classifyCurrent(button.dataset.vqsClassify as Category));
+});
+undoButton?.addEventListener('click', undoClassification);
+document.addEventListener('keydown', (event) => {
+  if (!gridStage?.hasAttribute('hidden') || event.metaKey || event.ctrlKey || event.altKey) return;
+  const target = event.target as HTMLElement;
+  if (target.matches('input, textarea, select')) return;
+  const category = event.key === 'ArrowLeft' ? 'negative' : event.key === 'ArrowDown' ? 'neutral' : event.key === 'ArrowRight' ? 'positive' : null;
+  if (!category) return;
+  event.preventDefault();
+  classifyCurrent(category);
+});
+document.querySelectorAll<HTMLButtonElement>('[data-vqs-cycle]').forEach((button) => {
+  button.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const category = button.dataset.vqsCycle as Category;
+    const container = pileCards(category, 'grid');
+    const first = container?.querySelector<HTMLElement>('[data-vqs-card]');
+    if (first && container?.children.length && container.children.length > 1) container.append(first);
+    setSelected(null);
+  });
+});
 continueButton?.addEventListener('click', () => openGrid());
 document.querySelector('[data-vqs-edit-presort]')?.addEventListener('click', restartGridFromPiles);
 
@@ -236,6 +285,7 @@ document.querySelector('[data-vqs-reset]')?.addEventListener('click', () => {
     delete card.dataset.vqsCategory;
     bank?.append(card);
   });
+  classificationHistory.length = 0;
   slots().forEach(resetSlot);
   gridStage?.setAttribute('hidden', '');
   setSelected(null);
