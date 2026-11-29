@@ -52,6 +52,11 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-report-map strong, .cui-report-map span { display: block; }
 .cui-report-map strong { color: #0f4a32; }
 .cui-report-map span { margin-top: .2rem; }
+.cui-evidence-chain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .8rem; margin: .55rem 0; }
+.cui-evidence-chain article { display: grid; grid-template-columns: 1fr auto; gap: .18rem .7rem; align-items: start; padding: .48rem .58rem; border-top: 2px solid #bad8c5; background: rgba(255,255,255,.48); }
+.cui-evidence-chain strong { color: #0f4a32; font-size: .94rem; }
+.cui-evidence-chain span { grid-column: 1; font-size: .82rem; line-height: 1.28; }
+.cui-evidence-chain em { grid-column: 2; grid-row: 1 / span 2; align-self: center; max-width: 11rem; color: #476154; font-size: .77rem; line-height: 1.25; text-align: right; }
 .cui-manuscript-output { margin: .75rem 0; padding: 1rem; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; }
 .cui-manuscript-output figcaption { margin-bottom: .65rem; color: #000; text-align: left; }
 .cui-manuscript-output figcaption strong, .cui-manuscript-output figcaption em { display: block; }
@@ -66,9 +71,31 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-manuscript-output .cui-dense-table th, .cui-manuscript-output .cui-dense-table td { padding: .2rem .42rem; }
 .cui-manuscript-output .cui-array-table td:nth-child(3), .cui-manuscript-output .cui-array-table td:nth-child(4) { font-weight: 700; }
 .cui-manuscript-output .cui-attention-row td { font-style: italic; }
+.cui-manuscript-output :is(td, th).cui-report-cell { background: #dff2e4; font-weight: 700; }
 .cui-table-note { margin: .55rem 0 0; color: #000; font-size: .9rem; }
 .cui-report-highlight { padding: .08rem .24rem; background: #dff2e4; color: #000; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .cui-report-highlight strong { color: #0f4a32; }
+.cui-output-pair { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(17rem, .65fr); gap: .75rem; align-items: stretch; }
+.cui-output-pair .cui-manuscript-output { min-width: 0; }
+.cui-component-table { table-layout: fixed; font-size: .72rem !important; }
+.cui-component-table th:first-child { width: 24%; }
+.cui-scree-figure { min-width: 0; margin: .45rem 0; padding: .65rem .75rem; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; }
+.cui-scree-figure figcaption { margin-bottom: .15rem; font-size: 1.05rem; font-weight: 700; }
+.cui-scree-figure svg { display: block; width: 100%; height: 13.5rem; }
+.cui-axis { fill: none; stroke: #000; stroke-width: 1.4; }
+.cui-scree-line { fill: none; stroke: #000; stroke-width: 2; }
+.cui-scree-points circle { fill: #fff; stroke: #000; stroke-width: 2; }
+.cui-axis-labels { fill: #000; font: 13px Arial, sans-serif; }
+.cui-loading-pair { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+.cui-loading-pair .cui-manuscript-output { margin: .35rem 0; padding: .55rem .7rem; }
+.cui-loading-pair .cui-manuscript-output figcaption { margin-bottom: .38rem; }
+.cui-statement-evidence td:nth-child(n+3):nth-child(-n+5) { white-space: nowrap; }
+.cui-factor-summary { margin: 0; padding: .65rem .75rem; }
+.cui-factor-summary table { font-size: .75rem; }
+.cui-report-checklist { padding: .75rem .85rem; border-top: 3px solid #1f6b45; background: rgba(255,255,255,.6); }
+.cui-report-checklist ol { margin: .35rem 0 .55rem; padding-left: 1.2rem; font-size: .85rem; line-height: 1.35; }
+.cui-report-checklist li { margin-bottom: .26rem; }
+.cui-report-checklist p { margin: 0; font-size: .82rem; line-height: 1.35; }
 .cui-score-chain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: .65rem 0; }
 .cui-score-chain article { padding: .65rem .7rem; border-top: 3px solid #1f6b45; background: rgba(255,255,255,.56); }
 .cui-score-chain strong, .cui-score-chain span { display: block; }
@@ -116,11 +143,13 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-deck .slide[data-title="Review loadings and flags"] h2,
 .cui-deck .slide[data-title="Read z-scores and factor arrays"] h2,
 .cui-deck .slide[data-title="Distinguishing and consensus evidence"] h2,
-.cui-deck .slide[data-title="Report the analysis and findings"] h2 { margin-bottom: .3rem; font-size: clamp(1.8rem, 3vw, 2.3rem); }
+.cui-deck .slide[data-title="Report the statistical analysis"] h2,
+.cui-deck .slide[data-title="Report the viewpoint findings"] h2 { margin-bottom: .3rem; font-size: clamp(1.8rem, 3vw, 2.3rem); }
 .cui-deck .slide[data-title="Review loadings and flags"] .slide-header,
 .cui-deck .slide[data-title="Read z-scores and factor arrays"] .slide-header,
 .cui-deck .slide[data-title="Distinguishing and consensus evidence"] .slide-header,
-.cui-deck .slide[data-title="Report the analysis and findings"] .slide-header { margin-bottom: .55rem; }
+.cui-deck .slide[data-title="Report the statistical analysis"] .slide-header,
+.cui-deck .slide[data-title="Report the viewpoint findings"] .slide-header { margin-bottom: .55rem; }
 .cui-deck .slide[data-title="Review loadings and flags"] .cui-manuscript-output,
 .cui-deck .slide[data-title="Read z-scores and factor arrays"] .cui-manuscript-output,
 .cui-deck .slide[data-title="Distinguishing and consensus evidence"] .cui-manuscript-output { margin: .45rem 0; padding: .65rem .85rem; }
@@ -131,8 +160,10 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-deck .slide[data-title="Read z-scores and factor arrays"] .cui-score-chain article { padding: .42rem .58rem; }
 .cui-deck .slide[data-title="Read z-scores and factor arrays"] .cui-score-chain span { margin-top: .2rem; font-size: .82rem; line-height: 1.25; }
 .cui-deck .slide[data-title="Read z-scores and factor arrays"] .cui-score-example figcaption { margin-bottom: .4rem; }
-.cui-deck .slide[data-title="Report the analysis and findings"] .cui-results-compact { font-size: .78rem; line-height: 1.32; }
-.cui-deck .slide[data-title="Report the analysis and findings"] .source-note { font-size: .69rem; line-height: 1.22; }
+.cui-deck .slide[data-title="Report the statistical analysis"] .cui-results-compact,
+.cui-deck .slide[data-title="Report the viewpoint findings"] .cui-results-compact { font-size: .78rem; line-height: 1.32; }
+.cui-deck .slide[data-title="Report the statistical analysis"] .source-note,
+.cui-deck .slide[data-title="Report the viewpoint findings"] .source-note { font-size: .69rem; line-height: 1.22; }
 .cui-framework-models { margin-top: 1rem; }
 .cui-framework-models .framework-section { margin: .6rem 0; }
 .cui-framework-models :is(.scenario-prompts, .strategy-application) { display: none; }
