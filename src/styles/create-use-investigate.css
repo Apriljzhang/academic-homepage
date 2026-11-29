@@ -74,6 +74,10 @@ html:has(.cui-deck), body.lesson-deck:has(.cui-deck) { overflow-x: clip; }
 .cui-score-chain strong, .cui-score-chain span { display: block; }
 .cui-score-chain strong { color: #0f4a32; font-size: 1.04rem; }
 .cui-score-chain span { margin-top: .28rem; font-size: .9rem; line-height: 1.36; }
+.cui-selection-chain { margin: .35rem 0; gap: .55rem; }
+.cui-selection-chain article { padding: .42rem .55rem; }
+.cui-selection-chain strong { font-size: .9rem; }
+.cui-selection-chain span { margin-top: .14rem; font-size: .76rem; line-height: 1.24; }
 .cui-score-example { margin: .65rem 0; padding: .8rem 1rem; }
 .cui-score-example figcaption { font-size: .92rem; }
 .cui-finding-explanation { display: grid; grid-template-columns: 10rem 1fr; gap: .45rem 1rem; margin-top: .7rem; }
