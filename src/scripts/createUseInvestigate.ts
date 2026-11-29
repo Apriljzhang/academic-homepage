@@ -19,18 +19,33 @@ document.querySelector('[data-overview]')?.addEventListener('click', () => overv
 document.querySelector('[data-fullscreen]')?.addEventListener('click', () => { const result = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); void result.catch(() => {}); });
 try { if (sessionStorage.getItem(accessKey) === 'yes') unlock(); } catch {}
 
-document.querySelectorAll<HTMLButtonElement>('[data-cui-flip-card]').forEach((button) => {
-  const front = button.querySelector<HTMLElement>('[data-card-front]');
-  const back = button.querySelector<HTMLElement>('[data-card-back]');
-  const update = (flipped: boolean) => {
-    button.setAttribute('aria-pressed', String(flipped));
-    front?.setAttribute('aria-hidden', String(flipped));
-    back?.setAttribute('aria-hidden', String(!flipped));
-    const action = flipped ? button.dataset.hideLabel : button.dataset.showLabel;
-    button.setAttribute('aria-label', `${button.dataset.cardName}. ${action}`);
+document.querySelectorAll<HTMLElement>('[data-cui-practice-explorer]').forEach((explorer) => {
+  const buttons = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-practice-title]'));
+  const position = explorer.querySelector<HTMLElement>('[data-practice-position-output]');
+  const heading = explorer.querySelector<HTMLElement>('[data-practice-heading]');
+  const what = explorer.querySelector<HTMLElement>('[data-practice-what-output]');
+  const formative = explorer.querySelector<HTMLElement>('[data-practice-formative-output]');
+  const activate = (button: HTMLButtonElement, moveFocus = false) => {
+    buttons.forEach((node) => node.setAttribute('aria-pressed', String(node === button)));
+    if (position) position.textContent = button.dataset.practicePosition || '';
+    if (heading) heading.textContent = button.dataset.practiceTitle || '';
+    if (what) what.textContent = button.dataset.practiceWhat || '';
+    if (formative) formative.textContent = button.dataset.practiceFormative || '';
+    if (moveFocus) button.focus();
   };
-  update(false);
-  button.addEventListener('click', () => update(button.getAttribute('aria-pressed') !== 'true'));
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => activate(button));
+    button.addEventListener('keydown', (event) => {
+      let next = index;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+      else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = buttons.length - 1;
+      else return;
+      event.preventDefault();
+      activate(buttons[next], true);
+    });
+  });
 });
 
 document.querySelectorAll<HTMLButtonElement>('.cui-framework-models [data-framework]').forEach((button) => {
