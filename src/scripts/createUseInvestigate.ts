@@ -33,6 +33,14 @@ document.querySelectorAll<HTMLButtonElement>('[data-cui-flip-card]').forEach((bu
   button.addEventListener('click', () => update(button.getAttribute('aria-pressed') !== 'true'));
 });
 
+document.querySelectorAll<HTMLButtonElement>('.cui-framework-models [data-framework]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const model = button.closest('.framework-section');
+    model?.querySelectorAll<HTMLButtonElement>('[data-framework]').forEach((node) => node.setAttribute('aria-pressed', String(node === button)));
+    model?.querySelectorAll<HTMLElement>('[data-framework-detail]').forEach((panel) => { panel.hidden = panel.dataset.frameworkDetail !== button.dataset.framework; });
+  });
+});
+
 type BuilderField = HTMLTextAreaElement | HTMLSelectElement;
 type BuilderLanguage = 'en' | 'zh';
 type BuilderKey = 'learners' | 'topic' | 'target' | 'challenge' | 'strategy' | 'evidence' | 'feedback' | 'nextAction';
