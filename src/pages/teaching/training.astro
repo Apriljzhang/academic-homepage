@@ -207,8 +207,8 @@ const themePath = withBase(`/teaching/training/${eapTrainingTheme.slug}`);
         event.preventDefault();
         const seminarInput = document.getElementById('createUseInvestigateCode');
         const seminarHint = document.getElementById('createUseInvestigateHint');
-        if ((seminarInput?.value || '').trim() === '20261130') {
-          try { sessionStorage.setItem('create-use-investigate-20261130-access', 'yes'); } catch {}
+        if ((seminarInput?.value || '').trim() === '202611') {
+          try { sessionStorage.setItem('create-use-investigate-202611-access', 'yes'); } catch {}
           window.location.href = createUseInvestigatePath;
         } else if (seminarHint) {
           seminarHint.hidden = false;

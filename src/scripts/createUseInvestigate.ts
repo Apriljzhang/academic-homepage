@@ -1,6 +1,6 @@
 import { bindLessonShortcuts, syncLessonNavigation } from './lessonDeck';
 import { initLessonTimer } from './lessonTimer';
-const accessKey = 'create-use-investigate-20261130-access';
+const accessKey = 'create-use-investigate-202611-access';
 const slides = Array.from(document.querySelectorAll<HTMLElement>('.cui-deck .slide'));
 const overview = document.querySelector<HTMLDialogElement>('.overview-dialog');
 const translate = document.querySelector<HTMLButtonElement>('[data-global-translate]');
@@ -12,7 +12,7 @@ function showSlide(index: number) { if (!unlocked) return; current = Math.max(0,
 function unlock() { if (unlocked || !seminar || !gate) return; unlocked = true; seminar.hidden = false; gate.hidden = true; try { sessionStorage.setItem(accessKey, 'yes'); } catch {} bindLessonShortcuts(showSlide, () => current, slides.length, overview); initLessonTimer(); const requested = Number(location.hash.match(/^#slide-(\d+)$/)?.[1] || 1) - 1; showSlide(requested); }
 const total = document.querySelector('[data-slide-total]'); if (total) total.textContent = String(slides.length);
 slides.forEach((slide, index) => { slide.dataset.currentLanguage = 'en'; const item = document.createElement('li'); const button = document.createElement('button'); button.type = 'button'; button.textContent = slide.dataset.title || `Slide ${index + 1}`; button.addEventListener('click', () => { showSlide(index); overview?.close(); }); item.append(button); overview?.querySelector('ol')?.append(item); });
-document.querySelector<HTMLFormElement>('[data-cui-access-form]')?.addEventListener('submit', (event) => { event.preventDefault(); const input = document.querySelector<HTMLInputElement>('#cui-access-code'); const feedback = document.querySelector<HTMLElement>('[data-cui-access-feedback]'); if (input?.value.trim() === '20261130') unlock(); else { if (feedback) feedback.textContent = 'That code does not match this seminar. Please check the code provided by the facilitator.'; input?.setAttribute('aria-invalid', 'true'); input?.focus(); } });
+document.querySelector<HTMLFormElement>('[data-cui-access-form]')?.addEventListener('submit', (event) => { event.preventDefault(); const input = document.querySelector<HTMLInputElement>('#cui-access-code'); const feedback = document.querySelector<HTMLElement>('[data-cui-access-feedback]'); if (input?.value.trim() === '202611') unlock(); else { if (feedback) feedback.textContent = 'That code does not match this seminar. Please check the code provided by the facilitator.'; input?.setAttribute('aria-invalid', 'true'); input?.focus(); } });
 document.querySelectorAll<HTMLButtonElement>('[data-nav]').forEach((button) => button.addEventListener('click', () => showSlide(current + (button.dataset.nav === 'next' ? 1 : -1))));
 translate?.addEventListener('click', () => { const slide = slides[current]; if (!slide) return; const zh = slide.dataset.currentLanguage !== 'zh'; slide.dataset.currentLanguage = zh ? 'zh' : 'en'; slide.querySelectorAll<HTMLElement>('[data-language]').forEach((panel) => { panel.hidden = panel.dataset.language !== (zh ? 'zh' : 'en'); }); syncTranslation(); });
 document.querySelector('[data-overview]')?.addEventListener('click', () => overview?.showModal()); document.querySelector('[data-close-overview]')?.addEventListener('click', () => overview?.close());
