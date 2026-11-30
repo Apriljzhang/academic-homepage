@@ -67,35 +67,26 @@ const description = `Professional service, conference leadership, journal editor
             </li>
           </ul>
 
-          <section class="mt-8" aria-labelledby="edu-lounge-heading">
-            <div class="rounded-xl border border-border bg-surface p-5">
+          <ul class="mt-4 grid grid-cols-2 gap-4">
+            <li>
               <a
                 id="edu-lounge-heading"
                 href={withBase('/edu-lounge')}
-                class="type-card-title no-underline hover:text-primary"
+                class="flex min-h-14 items-center gap-2 rounded-xl border border-border bg-surface px-3 py-3 text-base font-semibold text-ink no-underline hover:text-primary sm:px-5"
               >
-                Edu Lounge →
+                <span>Edu Lounge</span><span aria-hidden="true">→</span>
               </a>
-              <p class="mt-2 max-w-3xl text-sm text-muted">
-                Edu Lounge Education Limited creates space for open discussion of research through academic publishing.
-              </p>
-            </div>
-          </section>
-
-          <section class="mt-8" aria-labelledby="april-heading">
-            <div class="rounded-xl border border-border bg-surface p-5">
+            </li>
+            <li>
               <a
                 id="april-heading"
                 href={withBase('/service/april')}
-                class="type-card-title no-underline hover:text-primary"
+                class="flex min-h-14 items-center gap-2 rounded-xl border border-border bg-surface px-3 py-3 text-base font-semibold text-ink no-underline hover:text-primary sm:px-5"
               >
-                APRIL skill →
+                <span>APRIL skill</span><span aria-hidden="true">→</span>
               </a>
-              <p class="mt-2 max-w-3xl text-sm text-muted">
-                APRIL (Academic Paper Research &amp; Inquiry Lab) is an open-source Codex skill suite that supports transparent, staged workflows for planning, writing, reviewing, and revising academic journal papers.
-              </p>
-            </div>
-          </section>
+            </li>
+          </ul>
 
           <ProfessionalMembershipsContent variant="inline" />
         </div>
