@@ -121,7 +121,7 @@ export default function WorldMap({
   }
 
   return (
-    <div className="relative w-full overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+    <div className="relative flex min-w-0 items-center overflow-hidden rounded-xl border border-border bg-surface shadow-sm lg:min-h-[28rem]">
       <div
         ref={containerRef}
         className="relative w-full overflow-hidden"
@@ -268,27 +268,27 @@ export default function WorldMap({
           })() : null}
           </svg>
         </div>
-        <div className="pointer-events-none absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-page/95 px-3 py-2 text-xs font-semibold text-ink shadow-sm">
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <span className="h-3 w-3 rounded-full border-[3px] border-main bg-page" aria-hidden="true" />
-            AJZ
-          </span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <span className="h-2.5 w-2.5 rotate-45 bg-accent-purple" aria-hidden="true" />
-            Published co-authors
-          </span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: visitorColor }}
-              aria-hidden="true"
-            />
-            Visitors
-          </span>
-        </div>
-        <div className="pointer-events-none absolute right-3 top-3 rounded-full border border-border bg-page/90 px-2.5 py-1 text-xs font-semibold text-ink">
-          Zoom {Math.round(view.scale * 100)}%
-        </div>
+      </div>
+      <div className="pointer-events-none absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-page/95 px-3 py-2 text-xs font-semibold text-ink shadow-sm">
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span className="h-3 w-3 rounded-full border-[3px] border-main bg-page" aria-hidden="true" />
+          AJZ
+        </span>
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span className="h-2.5 w-2.5 rotate-45 bg-accent-purple" aria-hidden="true" />
+          Published co-authors
+        </span>
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <span
+            className="h-2.5 w-2.5 rounded-full"
+            style={{ backgroundColor: visitorColor }}
+            aria-hidden="true"
+          />
+          Visitors
+        </span>
+      </div>
+      <div className="pointer-events-none absolute right-3 top-3 rounded-full border border-border bg-page/90 px-2.5 py-1 text-xs font-semibold text-ink">
+        Zoom {Math.round(view.scale * 100)}%
       </div>
     </div>
   );
