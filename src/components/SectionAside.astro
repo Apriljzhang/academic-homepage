@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  items: readonly { href: string; label: string }[];
+}
+
+const { title, items } = Astro.props;
+
+function normPath(pathname: string): string {
+  return pathname.replace(/\/$/, '') || '/';
+}
+
+const current = normPath(Astro.url.pathname);
+---
+
+<nav class="space-y-6 text-sm" aria-label={`${title} subsection`}>
+  <div>
+    <p class="type-label mb-2 text-secondary">{title}</p>
+    <ul class="flex flex-col gap-1.5">
+      {items.map(({ href, label }) => {
+        const active = normPath(new URL(href, Astro.url).pathname) === current;
+
+        return (
+          <li>
+            <a
+              href={href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'block rounded-md px-2 py-1 no-underline transition-colors',
+                active ? 'bg-main-faint font-semibold text-secondary' : 'text-muted hover:bg-neutral-hover hover:text-ink',
+              ]}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+  <slot />
+</nav>
