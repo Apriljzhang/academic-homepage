@@ -47,23 +47,14 @@ const conferenceReviews = [
         <div>
           <SectionSubnav ariaLabel="Service section" items={serviceSubnav} />
 
-          <div class="type-body mt-8 !max-w-none space-y-5 text-pretty text-muted">
-            <p>
-              I contribute peer review to research in language education and educational technology. My reviews examine whether the design, analysis, theoretical framing, ethics, and reporting support the claims being made.
-            </p>
-            <p>
-              The record below names the journals and conferences for which I have reviewed. It does not identify unpublished manuscripts or their authors.
-            </p>
-          </div>
+          <p class="type-body mt-8 !max-w-none text-pretty text-muted">
+            I contribute peer review to research in language education and educational technology.
+          </p>
 
           <section class="mt-10" aria-labelledby="review-service-heading">
             <h2 id="review-service-heading" class="type-section-title">
               Review service
             </h2>
-            <p class="mt-3 text-sm leading-relaxed text-muted">
-              Counts refer to distinct manuscripts or conference submissions; revision rounds are not counted separately.
-            </p>
-
             <div class="mt-5 grid gap-5 lg:grid-cols-2">
               <section class="rounded-xl border border-border bg-surface p-5" aria-labelledby="journal-reviews-heading">
                 <h3 id="journal-reviews-heading" class="font-serif text-xl font-semibold text-ink">
@@ -75,7 +66,7 @@ const conferenceReviews = [
                       <div class="flex items-baseline justify-between gap-4">
                         <span class="text-ink">{journal.name}</span>
                         <span class="shrink-0 tabular-nums text-muted">
-                          {journal.count} {journal.count === 1 ? 'review' : 'reviews'}
+                          {journal.count} {journal.count === 1 ? 'manuscript' : 'manuscripts'}
                         </span>
                       </div>
                     </li>
@@ -93,7 +84,7 @@ const conferenceReviews = [
                       <div class="flex items-baseline justify-between gap-4">
                         <span class="text-ink">{conference.name}</span>
                         <span class="shrink-0 tabular-nums text-muted">
-                          {conference.count} {conference.count === 1 ? 'review' : 'reviews'}
+                          {conference.count} {conference.count === 1 ? 'submission' : 'submissions'}
                         </span>
                       </div>
                     </li>

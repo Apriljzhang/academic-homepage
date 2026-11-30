@@ -127,7 +127,7 @@ export default function VisitsDashboard({ countsUrl = "", collaboratorRoutes, ho
           )}
           {(!countsUrl || refreshFailed) && (
             <p className="mt-3 text-xs text-muted" role="status">
-              {snapshot ? "Showing the last saved counts. The next update will retry automatically." : "Visit counts are temporarily unavailable."}
+              {snapshot ? "Showing the last available counts." : "Visit counts are temporarily unavailable."}
             </p>
           )}
           {countsUrl && !snapshot && !refreshFailed && (

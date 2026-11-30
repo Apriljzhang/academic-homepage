@@ -33,8 +33,6 @@ export const eapTrainingTheme = {
   shortTitle: 'EAP',
   title: 'English for Academic Purposes',
   context: 'Applied linguistics and language education',
-  description:
-    'A developing sequence for academic writing in applied linguistics and language education. Detailed session content will be added progressively.',
   sessions: [
     { number: 1, slug: 'introduction', title: 'Introduction' },
     { number: 2, slug: 'literature-review', title: 'Literature Review' },
