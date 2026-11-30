@@ -16,9 +16,9 @@ export const teachingSubnav = [
 
 export const serviceSubnav = [
   { href: withBase('/service'), label: 'Overview' },
-  { href: withBase('/service/organisation'), label: 'Conference Organiser' },
   { href: withBase('/service/journal-editor'), label: 'Journal editor' },
   { href: withBase('/service/journal-reviewer'), label: 'Journal reviewer' },
+  { href: withBase('/service/organisation'), label: 'Conference Organiser' },
   { href: withBase('/service/presentations'), label: 'Conference Presenter' },
   { href: withBase('/edu-lounge'), label: 'Edu Lounge' },
   { href: withBase('/service/april'), label: 'APRIL skill' },
