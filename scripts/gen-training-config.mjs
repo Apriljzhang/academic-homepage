@@ -3,10 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const outs = [
-  join(__dirname, "..", "public", "teaching", "training", "app", "config.js"),
-  join(__dirname, "..", "public", "training", "202607", "config.js"),
-];
+const configPath = join(__dirname, "..", "public", "teaching", "training", "app", "config.js");
 
 // Only enable Supabase live sync when explicitly opted in AND credentials exist.
 // Default is local mode so login always works without DB migrations.
@@ -22,8 +19,6 @@ window.TRAINING_CONFIG = {
 };
 `;
 
-for (const out of outs) {
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, body);
-  console.log(`[training-config] wrote ${out} (supabase=${supabaseUrl ? "yes" : "no"})`);
-}
+mkdirSync(dirname(configPath), { recursive: true });
+writeFileSync(configPath, body);
+console.log(`[training-config] wrote ${configPath} (supabase=${supabaseUrl ? "yes" : "no"})`);

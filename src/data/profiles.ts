@@ -28,14 +28,3 @@ export const academicIds = {
     href: 'https://orcid.org/0000-0003-1019-2539',
   },
 } as const;
-
-/** Display order for academic profile links. */
-export const academicProfileLinks = [
-  academicIds.scopus,
-  academicIds.orcid,
-  academicIds.researchGate,
-  academicIds.googleScholar,
-] as const;
-
-/** @deprecated use academicIds — kept for any legacy imports */
-export const researcherProfiles = academicIds;

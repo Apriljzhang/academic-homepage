@@ -22,8 +22,6 @@
     "dotted-map": "^3.1.0",
     "framer-motion": "^12.38.0",
     "jszip": "^3.10.1",
-    "mammoth": "^1.13.0",
-    "marked": "^17.0.5",
     "opencc-js": "1.4.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
