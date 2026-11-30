@@ -11,6 +11,28 @@ import { person } from '../../data/cv';
 
 const title = `Journal reviewer · ${person.fullDisplayName}`;
 const description = `Peer-review service in language education and educational technology — ${person.fullDisplayName}.`;
+
+const journalReviews = [
+  { name: 'Language Education & Assessment', count: 4 },
+  { name: 'Future in Educational Research', count: 3 },
+  { name: 'Journal of Macau University of Science and Technology', count: 2 },
+  { name: 'Cambridge Journal of Education', count: 1 },
+  { name: 'European Journal of Education', count: 1 },
+  { name: 'Frontiers in Psychiatry', count: 1 },
+  { name: 'Innovation in Language Learning and Teaching', count: 1 },
+  { name: 'International Journal of Applied Linguistics', count: 1 },
+  { name: 'Journal of Asia TEFL', count: 1 },
+  { name: 'System', count: 1 },
+] as const;
+
+const conferenceReviews = [
+  { name: 'International Conference on Educational Innovation through Technology', count: 5 },
+  { name: 'Global Chinese Conference on Computers in Education', count: 3 },
+  {
+    name: 'British Educational Research Association Conference and World Education Research Association Focal Meeting',
+    count: 2,
+  },
+] as const;
 ---
 
 <BaseLayout {title} {description}>
@@ -30,9 +52,56 @@ const description = `Peer-review service in language education and educational t
               I contribute peer review to research in language education and educational technology. My reviews examine whether the design, analysis, theoretical framing, ethics, and reporting support the claims being made.
             </p>
             <p>
-              Recent reviews have included quasi-experimental research on virtual-reality-supported EFL reading, design-based research on offline digital folktales for local-language learning, and a review article on feedback research and L2 writing.
+              The record below names the journals and conferences for which I have reviewed. It does not identify unpublished manuscripts or their authors.
             </p>
           </div>
+
+          <section class="mt-10" aria-labelledby="review-service-heading">
+            <h2 id="review-service-heading" class="type-section-title">
+              Review service
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Counts refer to distinct manuscripts or conference submissions; revision rounds are not counted separately.
+            </p>
+
+            <div class="mt-5 grid gap-5 lg:grid-cols-2">
+              <section class="rounded-xl border border-border bg-surface p-5" aria-labelledby="journal-reviews-heading">
+                <h3 id="journal-reviews-heading" class="font-serif text-xl font-semibold text-ink">
+                  Journals
+                </h3>
+                <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed marker:font-semibold marker:text-accent">
+                  {journalReviews.map((journal) => (
+                    <li class="pl-2">
+                      <div class="flex items-baseline justify-between gap-4">
+                        <span class="text-ink">{journal.name}</span>
+                        <span class="shrink-0 tabular-nums text-muted">
+                          {journal.count} {journal.count === 1 ? 'review' : 'reviews'}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              <section class="rounded-xl border border-border bg-surface p-5" aria-labelledby="conference-reviews-heading">
+                <h3 id="conference-reviews-heading" class="font-serif text-xl font-semibold text-ink">
+                  Conferences
+                </h3>
+                <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed marker:font-semibold marker:text-accent">
+                  {conferenceReviews.map((conference) => (
+                    <li class="pl-2">
+                      <div class="flex items-baseline justify-between gap-4">
+                        <span class="text-ink">{conference.name}</span>
+                        <span class="shrink-0 tabular-nums text-muted">
+                          {conference.count} {conference.count === 1 ? 'review' : 'reviews'}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            </div>
+          </section>
 
           <section class="mt-10" aria-labelledby="review-focus-heading">
             <h2 id="review-focus-heading" class="type-section-title">
