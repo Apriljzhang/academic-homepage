@@ -266,7 +266,7 @@ export type EditorialRole = {
   role: string;
   journal: string;
   specialIssue?: string;
-  href: string;
+  href?: string;
   linkLabel?: string;
   years?: string;
 };
@@ -278,6 +278,10 @@ export const editorialRoles: EditorialRole[] = [
     specialIssue: 'A Humanistic Approach to Assessment, Standards, Innovation, and Accountability',
     href: 'https://link.springer.com/collections/hfddgecgfa',
     years: '2026 – 2028',
+  },
+  {
+    role: 'Editorial Board member',
+    journal: 'Assessment, Assurance, and Feedback (AAF)',
   },
   {
     role: 'Consulting Editorial Board',

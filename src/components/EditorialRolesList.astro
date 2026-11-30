@@ -20,16 +20,18 @@ import { editorialRoles } from '../data/cv';
             {role.years ? ` · ${role.years}` : ''}
           </p>
         </div>
-        <p>
-          <a
-            href={role.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm font-semibold text-primary no-underline hover:underline"
-          >
-            {role.linkLabel ?? 'Special issue collection'} →
-          </a>
-        </p>
+        {role.href && (
+          <p>
+            <a
+              href={role.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-semibold text-primary no-underline hover:underline"
+            >
+              {role.linkLabel ?? 'Special issue collection'} →
+            </a>
+          </p>
+        )}
       </li>
     ))
   }
