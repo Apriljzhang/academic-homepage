@@ -282,6 +282,8 @@ export const editorialRoles: EditorialRole[] = [
   {
     role: 'Editorial Board member',
     journal: 'Assessment, Assurance, and Feedback (AAF)',
+    href: 'https://open-publishing.org/journals/index.php/aaf/index',
+    linkLabel: 'Journal website',
   },
   {
     role: 'Consulting Editorial Board',
