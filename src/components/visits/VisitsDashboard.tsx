@@ -14,7 +14,6 @@ type VisitSnapshot = {
   ok: boolean;
   data: CountRow[];
   total: number;
-  firstRecordedAt: string | null;
 };
 
 type Route = {
@@ -29,10 +28,6 @@ type Props = {
 };
 
 const numberFormat = new Intl.NumberFormat("en-GB");
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "long",
-  timeZone: "Asia/Macau",
-});
 
 export default function VisitsDashboard({ countsUrl = "", collaboratorRoutes, home }: Props) {
   const [snapshot, setSnapshot] = useState<VisitSnapshot | null>(null);
@@ -95,10 +90,6 @@ export default function VisitsDashboard({ countsUrl = "", collaboratorRoutes, ho
     return Array.from(totals).sort(([a, n], [b, m]) => m - n || a.localeCompare(b)).slice(0, 12);
   }, [snapshot]);
 
-  const recordedSince = snapshot?.firstRecordedAt
-    ? dateFormat.format(new Date(snapshot.firstRecordedAt))
-    : null;
-
   return (
     <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
       <div className="min-w-0">
@@ -113,18 +104,12 @@ export default function VisitsDashboard({ countsUrl = "", collaboratorRoutes, ho
       </div>
       <div className="space-y-4">
         <div className="rounded-xl border border-border bg-surface p-5 shadow-sm">
-          <h2 className="type-label text-muted">All-time visits</h2>
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-ink">Total</p>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-sm font-semibold text-ink">Total visits</h2>
             <span className="shrink-0 rounded-full border border-border bg-page px-2 py-1 text-xs font-semibold text-ink">
               {snapshot ? numberFormat.format(snapshot.total) : "—"}
             </span>
           </div>
-          {recordedSince && (
-            <p className="mt-2 text-sm text-muted">
-              Saved visits since {recordedSince}. Each new page opening adds a visit.
-            </p>
-          )}
           {topCountries.length > 0 && (
             <>
               <h3 className="type-label mt-4 text-muted">Top countries and regions</h3>
