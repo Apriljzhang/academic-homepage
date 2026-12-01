@@ -280,7 +280,7 @@ export const editorialRoles: EditorialRole[] = [
     years: '2026 – 2028',
   },
   {
-    role: 'Editorial Board member',
+    role: 'Editorial Review Board',
     journal: 'Assessment, Assurance, and Feedback (AAF)',
     href: 'https://open-publishing.org/journals/index.php/aaf/index',
     linkLabel: 'Journal website',
