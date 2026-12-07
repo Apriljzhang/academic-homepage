@@ -295,6 +295,12 @@ export const editorialRoles: EditorialRole[] = [
 
 export const grants = [
   {
+    title: 'Washback effects of LanguageCert Academic (LCA)',
+    years: 'Awarded 2026',
+    institution: 'LanguageCert',
+    role: 'Principal Investigator',
+  },
+  {
     title: 'Implementation and Implication of Co-creating Rubric and Peer Assessment in EFL Courses',
     years: '2022 – 2023',
     institution: 'Macau University of Science and Technology',
