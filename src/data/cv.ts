@@ -296,7 +296,7 @@ export const editorialRoles: EditorialRole[] = [
 export const grants = [
   {
     title: 'Washback effects of LanguageCert Academic (LCA)',
-    years: 'Awarded 2026',
+    years: '2027 – 2028',
     institution: 'LanguageCert',
     role: 'Principal Investigator',
   },
