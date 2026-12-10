@@ -293,32 +293,51 @@ export const editorialRoles: EditorialRole[] = [
   },
 ];
 
-export const grants = [
+export type ResearchProject = {
+  title: string;
+  years: string;
+  institution: string;
+  role: string;
+  totalFunding?: string;
+};
+
+export const grants: readonly ResearchProject[] = [
   {
     title: 'Washback effects of LanguageCert Academic (LCA)',
     years: '2027 – 2028',
     institution: 'LanguageCert',
-    role: 'Principal Investigator',
+    role: 'Principal investigator',
+    totalFunding: 'MOP 196,921 (EUR 20,000 + AUD 4,000)',
   },
   {
-    title: 'Implementation and Implication of Co-creating Rubric and Peer Assessment in EFL Courses',
-    years: '2022 – 2023',
-    institution: 'Macau University of Science and Technology',
-    role: 'Principal Investigator',
+    title: 'Career education self-efficacy of secondary school teachers: Measurement and school support factors',
+    years: '2025 – 2026',
+    institution: 'Macao Foundation',
+    role: 'Project member',
+    totalFunding: 'MOP 75,000',
   },
   {
-    title: 'HSK Test-taker Characteristics, Test Performance and Implications for HSK Test Constructs',
+    title: 'Implementation and implication of co-creating rubric and peer assessment in EFL courses',
+    years: '2022',
+    institution: 'Macau University of Science and Technology Foundation',
+    role: 'Principal investigator',
+    totalFunding: 'MOP 30,000',
+  },
+  {
+    title: 'The impact of formative assessment in trainee teacher training',
+    years: '2019',
+    institution: 'Nanjing Xiaozhuang University',
+    role: 'Principal investigator',
+    totalFunding: 'MOP 12,105 (CNY 10,000)',
+  },
+  {
+    title: 'HSK test-taker characteristics, test performance and implications for HSK test constructs',
     years: '2019 – 2020',
     institution: 'University of Leeds; University of Southampton; University of Nottingham',
     role: 'Research assistant',
+    totalFunding: 'MOP 31,532 (GBP 3,000)',
   },
-  {
-    title: 'The Impact of Formative Assessment in Trainee Teacher Training',
-    years: '2017 – 2020',
-    institution: 'Nanjing Xiaozhuang University',
-    role: 'Co-Principal Investigator',
-  },
-] as const;
+];
 
 export const talks = [
   {

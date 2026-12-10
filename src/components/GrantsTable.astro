@@ -9,6 +9,7 @@ import { grants } from '../data/cv';
         <p class="type-card-title text-pretty">{g.title}</p>
         <p class="type-meta mt-2">{g.role} · {g.years}</p>
         <p class="type-meta mt-1">{g.institution}</p>
+        {g.totalFunding && <p class="type-meta mt-1">Total funding: {g.totalFunding}</p>}
       </div>
     ))
   }
