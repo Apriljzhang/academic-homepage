@@ -307,7 +307,7 @@ export const grants: readonly ResearchProject[] = [
     years: '2027 – 2028',
     institution: 'LanguageCert',
     role: 'Principal investigator',
-    totalFunding: 'US$23,631 (MOP 196,921; EUR 20,000 + AUD 4,000)',
+    totalFunding: 'US$23,631 (EUR 20,000 + AUD 4,000)',
   },
   {
     title: 'Career education self-efficacy of secondary school teachers: Measurement and school support factors',
@@ -328,14 +328,14 @@ export const grants: readonly ResearchProject[] = [
     years: '2019',
     institution: 'Nanjing Xiaozhuang University',
     role: 'Principal investigator',
-    totalFunding: 'US$1,453 (MOP 12,105; CNY 10,000)',
+    totalFunding: 'US$1,453 (CNY 10,000)',
   },
   {
     title: 'HSK test-taker characteristics, test performance and implications for HSK test constructs',
     years: '2019 – 2020',
     institution: 'University of Leeds; University of Southampton; University of Nottingham',
     role: 'Research assistant',
-    totalFunding: 'US$3,784 (MOP 31,532; GBP 3,000)',
+    totalFunding: 'US$3,784 (GBP 3,000)',
   },
 ];
 
