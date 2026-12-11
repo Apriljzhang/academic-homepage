@@ -318,14 +318,14 @@ export const grants: readonly ResearchProject[] = [
   },
   {
     title: 'Implementation and implication of co-creating rubric and peer assessment in EFL courses',
-    years: '2022',
+    years: '2022 – 2024',
     institution: 'Macau University of Science and Technology Foundation',
     role: 'Principal investigator',
     totalFunding: 'US$3,600 (MOP 30,000)',
   },
   {
     title: 'The impact of formative assessment in trainee teacher training',
-    years: '2019',
+    years: '2019 – 2020',
     institution: 'Nanjing Xiaozhuang University',
     role: 'Principal investigator',
     totalFunding: 'US$1,453 (CNY 10,000)',
