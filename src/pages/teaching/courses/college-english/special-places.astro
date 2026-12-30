@@ -3,8 +3,8 @@ import CourseSlideLayout from '../../../../layouts/CourseSlideLayout.astro';
 import LessonDeckChrome from '../../../../components/lessons/LessonDeckChrome.astro';
 import '../../../../styles/general-english.css';
 import { withBase } from '../../../../utils/paths';
-const title = 'Week 9 · Special things, special places · College English – Pre-intermediate · April Jiawei Zhang';
-const description = 'College English – Pre-intermediate Week 9: Special things, special places. Writing a description with six key details and useful adjectives. Perspectives I, Unit 2E.';
+const title = 'Week 9 · Special things, special places · College English · Pre-intermediate · April Jiawei Zhang';
+const description = 'College English · Pre-intermediate Week 9: Special things, special places. Writing a description with six key details and useful adjectives. Perspectives I, Unit 2E.';
 const courseHref = withBase('/teaching/courses/college-english');
 const asset = (name: string) => withBase(`/teaching/courses/college-english/assets/${name}.jpg`);
 const rooms = [
@@ -28,10 +28,10 @@ const words = [
 ];
 ---
 <CourseSlideLayout {title} {description} lessonDeck>
-  <LessonDeckChrome {courseHref} courseLabel="College English – Pre-intermediate course materials" lessonTitle="Week 9 · Special things, special places" classDraw />
-  <main class="deck ge-deck" aria-label="College English – Pre-intermediate Week 9: Special things, special places">
+  <LessonDeckChrome {courseHref} courseLabel="College English · Pre-intermediate course materials" lessonTitle="Week 9 · Special things, special places" classDraw />
+  <main class="deck ge-deck" aria-label="College English · Pre-intermediate Week 9: Special things, special places">
     <section class="slide is-active" data-title="A secret home" aria-hidden="false"><div class="slide-inner title-slide">
-      <header class="slide-header"><span class="eyebrow">College English – Pre-intermediate · Week 9 · Perspectives I · Unit 2E</span></header><div class="title-rule"></div>
+      <header class="slide-header"><span class="eyebrow">College English · Pre-intermediate · Week 9 · Perspectives I · Unit 2E</span></header><div class="title-rule"></div>
       <div data-language="en"><h1>A secret home</h1><p class="lead">A game base. An idol’s retreat. Your dream escape.</p><p class="ge-cover-question">Where would you spend a weekend?</p><p>Special things, special places<br />Week 9 · Writing a description</p></div>
       <div data-language="zh" lang="zh-Hant" hidden><h1>神秘的家</h1><p class="lead">遊戲基地、偶像的度假屋，或你夢想中的小天地。</p><p class="ge-cover-question">你想在哪裡度過週末？</p><p>特別的事物，特別的地方<br />第9週 · 描寫文寫作</p></div>
     </div></section>

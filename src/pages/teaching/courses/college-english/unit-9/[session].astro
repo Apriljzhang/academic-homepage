@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 interface Props { session: Unit9Session; }
 const { session } = Astro.props;
-const title = `${session.title.en} · Unit 9 Session ${session.number} · College English – Pre-intermediate · April Jiawei Zhang`;
+const title = `${session.title.en} · Unit 9 Session ${session.number} · College English · Pre-intermediate · April Jiawei Zhang`;
 const description = `Perspectives I, Unit 9: All in a day’s work. Session ${session.number}, 75 minutes. ${session.outcome.en}`;
 const courseHref = withBase('/teaching/courses/college-english');
 const next = unit9Sessions[session.number];
@@ -27,7 +27,7 @@ const slides = session.slides.map(slide => {
 const languages = ['en', 'zh'] as const;
 ---
 <CourseSlideLayout {title} {description} lessonDeck>
-  <LessonDeckChrome {courseHref} courseLabel="College English – Pre-intermediate course materials" lessonTitle={`Unit 9 · Session ${session.number} · ${session.title.en}`} classDraw />
+  <LessonDeckChrome {courseHref} courseLabel="College English · Pre-intermediate course materials" lessonTitle={`Unit 9 · Session ${session.number} · ${session.title.en}`} classDraw />
   <main class="deck u5-deck u9-deck" data-unit9-session={session.number} data-session-title={session.title.en} aria-label={`Unit 9 Session ${session.number}: ${session.title.en}`}>
     {slides.map((slide, index) => <section class:list={['slide', { 'is-active': index === 0 }]} data-title={slide.title.en} aria-hidden={index !== 0}>
       <div class="slide-inner">

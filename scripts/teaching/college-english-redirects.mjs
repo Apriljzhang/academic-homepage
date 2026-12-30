@@ -16,12 +16,12 @@ for (const file of readdirSync(current, { recursive: true })) {
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>College English – Pre-intermediate</title>
+<title>College English · Pre-intermediate</title>
 <link rel="canonical" href="${target}">
 <script>location.replace("${target}" + location.search + location.hash)</script>
 <meta http-equiv="refresh" content="0;url=${target}">
 </head>
-<body><a href="${target}">College English – Pre-intermediate</a></body>
+<body><a href="${target}">College English · Pre-intermediate</a></body>
 </html>\n`;
   mkdirSync(join(legacy, path), { recursive: true });
   writeFileSync(join(legacy, file), html);
