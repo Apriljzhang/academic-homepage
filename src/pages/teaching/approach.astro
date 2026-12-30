@@ -9,6 +9,7 @@ import TeachingSectionAside from '../../components/TeachingSectionAside.astro';
 import { teachingSubnav } from '../../data/sectionNav';
 import {
   person,
+  teachingCoursesUndergraduateCityU,
   teachingCoursesMastersCityU,
   teachingCoursesDoctoralCityU,
 } from '../../data/cv';
@@ -33,13 +34,15 @@ const description = `Undergraduate, master’s and doctoral courses at City Univ
             <div>
               <h3 class="type-label text-secondary">Undergraduate courses</h3>
               <ul class="mt-3 flex flex-col gap-2">
-                <li class="rounded-lg border border-border bg-surface px-3 py-2 text-sm">
-                  <a href={withBase('/teaching/courses/college-english')} class="block no-underline hover:text-secondary" aria-label="Open GEF001 College English – Pre-intermediate course materials">
-                    <span class="font-mono font-semibold text-primary">GEF001</span>
-                    <span class="text-ink"> · College English – Pre-intermediate</span>
-                    <span class="ml-1 text-secondary" aria-hidden="true">→</span>
-                  </a>
-                </li>
+                {teachingCoursesUndergraduateCityU.map((course) => (
+                  <li class="rounded-lg border border-border bg-surface px-3 py-2 text-sm">
+                    <a href={withBase(course.href)} class="block no-underline hover:text-secondary">
+                      <span class="font-mono font-semibold text-primary">{course.code}</span>
+                      <span class="text-ink"> · {course.name}</span>
+                      <span class="ml-1 text-secondary" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
             <div>

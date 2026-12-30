@@ -151,6 +151,12 @@ export const researchThemesDetailed: readonly ResearchThemeDetailed[] = [
   },
 ] as const;
 
+/** City University of Macau undergraduate course pages. */
+export const teachingCoursesUndergraduateCityU = [
+  { code: 'GEF001', name: 'College English – Pre-intermediate', href: '/teaching/courses/college-english' },
+  { code: 'GEF003', name: 'College Intermediate', href: '/teaching/courses/college-intermediate' },
+] as const;
+
 /** Current taught courses — CityU School of Education (codes indicate programme level). */
 export const teachingCoursesMastersCityU = [
   { code: 'MEDC04', name: 'Education Research Methods' },

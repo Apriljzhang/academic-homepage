@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import SiteHeader from '../../../../components/SiteHeader.astro';
+import SiteFooter from '../../../../components/SiteFooter.astro';
+import PageShell from '../../../../components/PageShell.astro';
+import { withBase } from '../../../../utils/paths';
+
+const title = 'College Intermediate · GEF003 · April Jiawei Zhang';
+const description = 'College Intermediate at City University of Macau. Explore the four units from Perspectives Intermediate for the second semester of 2026–27.';
+
+const units = [
+  {
+    number: 9,
+    title: 'Unexpected entertainment',
+    page: 105,
+    focus: 'Describe a performance or exhibition and explain what made it memorable.',
+  },
+  {
+    number: 8,
+    title: 'Effective communication',
+    page: 93,
+    focus: 'Report what someone said and support your own opinion with reasons and examples.',
+  },
+  {
+    number: 7,
+    title: 'Shopping around',
+    page: 81,
+    focus: 'Compare ways to shop and describe how goods move from producers to retailers.',
+  },
+  {
+    number: 5,
+    title: 'Work',
+    page: 57,
+    focus: 'Describe a job, write a formal application letter and practise answering interview questions.',
+  },
+];
+---
+<BaseLayout {title} {description}>
+  <SiteHeader />
+  <main id="main-content" class="min-h-[50vh] w-full bg-page">
+    <PageShell accentBar>
+      <p class="type-label text-secondary">GEF003 · Undergraduate course</p>
+      <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">College Intermediate</h1>
+      <p class="type-intro mt-4"><em>Perspectives Intermediate</em> · Semester 2, 2026–27</p>
+      <ol class="mt-8 max-w-4xl divide-y divide-border border-y border-border">
+        {units.map((unit) => (
+          <li class="py-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 class="text-xl font-semibold text-ink">Unit {unit.number}. {unit.title}</h2>
+              <span class="text-sm text-muted">Vocabulary, p. {unit.page}</span>
+            </div>
+            <p class="mt-2 max-w-prose text-muted">{unit.focus}</p>
+          </li>
+        ))}
+      </ol>
+      <a href={withBase('/teaching/approach')} class="mt-8 inline-flex text-sm font-semibold">← Back to CityU courses</a>
+    </PageShell>
+  </main>
+  <SiteFooter />
+</BaseLayout>
