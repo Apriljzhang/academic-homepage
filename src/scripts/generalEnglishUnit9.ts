@@ -1,4 +1,4 @@
-// Reuse the existing General English navigation, language, timer and name-draw controls.
+// Reuse the existing College English navigation, language, timer and name-draw controls.
 import './generalEnglishUnit5';
 
 const deck = document.querySelector<HTMLElement>('[data-unit9-session]');
@@ -55,9 +55,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-u9-download]').forEach(butto
   const work = entries();
   const zh = button.closest('[data-language]')?.getAttribute('data-language') === 'zh';
   if (!work.length) { exportStatus(button, zh ? '請先在練習欄寫下內容。' : 'Write in a response field first.'); return; }
-  const text = [`General English I — Unit 9, Session ${session}`, title, '', ...work.flatMap(item => [item.label, item.value, ''])].join('\n');
+  const text = [`College English – Pre-intermediate — Unit 9, Session ${session}`, title, '', ...work.flatMap(item => [item.label, item.value, ''])].join('\n');
   const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-  const link = document.createElement('a'); link.href = url; link.download = `general-english-unit9-session-${session}.txt`;
+  const link = document.createElement('a'); link.href = url; link.download = `college-english-unit9-session-${session}.txt`;
   document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   exportStatus(button, zh ? '已要求瀏覽器下載文字檔。' : 'Text download requested.');
 }));

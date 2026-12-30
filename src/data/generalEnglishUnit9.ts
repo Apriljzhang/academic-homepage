@@ -64,7 +64,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Student handout: four pages",
               "zh": "學生講義：四頁"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-1/student-handout.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-1/student-handout.pdf",
             "download": true
           },
           {
@@ -72,7 +72,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Mats and cut-out cards",
               "zh": "操作墊及剪裁卡"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-1/group-mats-and-cards.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-1/group-mats-and-cards.pdf",
             "download": true
           }
         ],
@@ -561,7 +561,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Student handout: four pages",
               "zh": "學生講義：四頁"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-1/student-handout.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-1/student-handout.pdf",
             "download": true
           },
           {
@@ -569,7 +569,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Mats and cut-out cards",
               "zh": "操作墊及剪裁卡"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-1/group-mats-and-cards.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-1/group-mats-and-cards.pdf",
             "download": true
           },
           {
@@ -577,7 +577,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Teacher print and lesson notes",
               "zh": "教師列印及教學筆記"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-1/teaching-notes.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-1/teaching-notes.pdf",
             "download": true
           }
         ],
@@ -655,7 +655,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "60-phrase print bank",
               "zh": "60個詞組列印詞庫"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-2/language-bank.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-2/language-bank.pdf",
             "download": true
           },
           {
@@ -663,7 +663,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Student handout and debate planner",
               "zh": "學生講義及辯論準備紙"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-2/student-handout.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-2/student-handout.pdf",
             "download": true
           },
           {
@@ -671,7 +671,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "English–Chinese matching cards",
               "zh": "英中配對卡"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-2/phrase-meaning-cards.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-2/phrase-meaning-cards.pdf",
             "download": true
           }
         ],
@@ -1213,7 +1213,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "60-phrase print bank",
               "zh": "60個詞組列印詞庫"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-2/language-bank.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-2/language-bank.pdf",
             "download": true
           },
           {
@@ -1221,7 +1221,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Student handout and debate planner",
               "zh": "學生講義及辯論準備紙"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-2/student-handout.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-2/student-handout.pdf",
             "download": true
           },
           {
@@ -1229,7 +1229,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Teaching notes and answer guide",
               "zh": "教學筆記及答案指引"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-2/teaching-notes.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-2/teaching-notes.pdf",
             "download": true
           }
         ],
@@ -1301,7 +1301,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Student handout",
               "zh": "學生講義"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-3/student-handout.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-3/student-handout.pdf",
             "download": true
           }
         ]
@@ -2073,7 +2073,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Student handout",
               "zh": "學生講義"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-3/student-handout.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-3/student-handout.pdf",
             "download": true
           },
           {
@@ -2081,7 +2081,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Teaching notes",
               "zh": "教學筆記"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-3/teaching-notes.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-3/teaching-notes.pdf",
             "download": true
           },
           {
@@ -2161,7 +2161,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Student handout",
               "zh": "學生講義"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-4/student-handout.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-4/student-handout.pdf",
             "download": true
           }
         ]
@@ -2901,7 +2901,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Student handout",
               "zh": "學生講義"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-4/student-handout.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-4/student-handout.pdf",
             "download": true
           },
           {
@@ -2909,7 +2909,7 @@ export const unit9Sessions: Unit9Session[] = [
               "en": "Teaching plan",
               "zh": "教學計劃"
             },
-            "href": "/teaching/courses/general-english/unit-9/session-4/teaching-notes.pdf",
+            "href": "/teaching/courses/college-english/unit-9/session-4/teaching-notes.pdf",
             "download": true
           }
         ],

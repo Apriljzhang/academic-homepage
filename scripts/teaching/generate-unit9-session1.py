@@ -15,7 +15,7 @@ from reportlab.lib.enums import TA_CENTER
 from pypdf import PdfReader
 
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'public/teaching/courses/general-english/unit-9/session-1'
+OUT=ROOT/'public/teaching/courses/college-english/unit-9/session-1'
 OUT.mkdir(parents=True,exist_ok=True)
 DATA=json.loads((ROOT/'src/data/generalEnglishUnit9Session1Cards.json').read_text())
 FONTDIR=Path('/Users/ajz/.codex/skills/canvas-design/canvas-fonts')
@@ -28,13 +28,13 @@ class Page:
  def __init__(self,path):
   self.c=canvas.Canvas(str(path),pagesize=A4)
   self.c.setTitle(path.stem.replace('-',' ').title())
-  self.c.setAuthor('General English I')
+  self.c.setAuthor('College English – Pre-intermediate')
   self.c.setCreator('ReportLab; prepared with Codex')
   self.path=path; self.num=0; self.H=A4[1]; self.W=A4[0]
  def start(self,title,sub,land=False):
   self.num+=1; self.W,self.H=landscape(A4) if land else A4
   self.c.setPageSize((self.W,self.H))
-  self.text('General English I  /  Unit 9  /  Session 1',12,11,8,'Body',GREY)
+  self.text('College English – Pre-intermediate  /  Unit 9  /  Session 1',12,11,8,'Body',GREY)
   self.text(title,12,23,20,'Bold')
   self.para(sub,12,29,self.W/mm-24,9.2,color=GREY)
   self.line(12,39,self.W/mm-12,39)

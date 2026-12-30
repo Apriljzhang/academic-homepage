@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'public/teaching/courses/general-english/unit-9/session-3'
+OUT = ROOT / 'public/teaching/courses/college-english/unit-9/session-3'
 LOCAL = Path('/Users/ajz/Library/CloudStorage/OneDrive-CityUniversityofMacau/2608-2701/GE I/Unit 9 Session 3 - Gossip Interviews and Reported Speech')
 FONTS = Path('/Users/ajz/.codex/skills/canvas-design/canvas-fonts')
 for name, file in [('Body', 'WorkSans-Regular.ttf'), ('Bold', 'WorkSans-Bold.ttf')]:
@@ -30,7 +30,7 @@ class PDF:
         self.path = OUT / name
         self.c = canvas.Canvas(str(self.path), pagesize=A4)
         self.c.setTitle('Unit 9 Session 3 - ' + name.replace('-', ' ').removesuffix('.pdf'))
-        self.c.setAuthor('General English I')
+        self.c.setAuthor('College English – Pre-intermediate')
         self.c.setCreator('ReportLab; prepared with Codex')
         self.n = 0
         self.unit = unit
@@ -54,7 +54,7 @@ class PDF:
 
     def start(self, title, subtitle):
         self.n += 1
-        self.text(f'General English I  /  Unit {self.unit}  /  Session 3', 14, 12, 8, colour=GREY)
+        self.text(f'College English – Pre-intermediate  /  Unit {self.unit}  /  Session 3', 14, 12, 8, colour=GREY)
         self.text(title, 14, 23, 19, 'Bold')
         self.para(subtitle, 28, 9)
         self.line(14, 38, 182)

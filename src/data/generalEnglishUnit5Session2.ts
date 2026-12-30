@@ -18,7 +18,7 @@ export const unit5Session2Slides: UnitSlide[] = [
           "en": "Student handout (PDF)",
           "zh": "學生講義（PDF）"
         },
-        "href": "/teaching/courses/general-english/unit-5/zhen-huan-reading-practice.pdf",
+        "href": "/teaching/courses/college-english/unit-5/zhen-huan-reading-practice.pdf",
         "download": true
       }
     ],
@@ -1139,7 +1139,7 @@ export const unit5Session2Slides: UnitSlide[] = [
           "en": "Download the student handout (PDF)",
           "zh": "下載學生講義（PDF）"
         },
-        "href": "/teaching/courses/general-english/unit-5/zhen-huan-reading-practice.pdf",
+        "href": "/teaching/courses/college-english/unit-5/zhen-huan-reading-practice.pdf",
         "download": true
       }
     ],

@@ -59,7 +59,7 @@ export const unit5Sessions: UnitSession[] = [
   {
     slug: 'growing-up', number: 2, title: t('Growing up, your way', '用自己的方式成長'), sections: '5B + 5C (1)', pages: '60–63',
     outcome: t('Find evidence in a reading and describe how long something has continued.', '在閱讀中找證據，並描述一件事持續了多久。'),
-    handout: '/teaching/courses/general-english/unit-5/zhen-huan-reading-practice.pdf',
+    handout: '/teaching/courses/college-english/unit-5/zhen-huan-reading-practice.pdf',
     slides: unit5Session2Slides
   },
   {
@@ -91,7 +91,7 @@ export const unit5Sessions: UnitSession[] = [
   {
     slug: 'invitations', number: 4, title: t('You’re invited', '邀請你一起來'), sections: '5E + Unit 5 review', pages: '66–67; model notes p. 150',
     outcome: t('Make plans, invite someone, and write a polite acceptance or refusal.', '制定計劃、邀請別人，並寫出有禮貌的接受或婉拒。'),
-    handout: '/teaching/courses/general-english/unit-5/invitations-speaking-support.pdf',
+    handout: '/teaching/courses/college-english/unit-5/invitations-speaking-support.pdf',
     slides: unit5Session4Slides
   }
 ];

@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/gen-training-config.mjs && astro build",
+    "postbuild": "node scripts/teaching/college-english-redirects.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

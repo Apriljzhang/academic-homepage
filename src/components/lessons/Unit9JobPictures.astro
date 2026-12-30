@@ -12,7 +12,7 @@ const pictures = [
   { file:'02', answer:'Data analyst', alt:'A person comparing spreadsheet data with bar charts and a scatter plot.', clue:'Organising data and explaining patterns.' },
   { file:'01', answer:'Quantitative analyst', alt:'A person comparing computer code, mathematical notes and model simulations.', clue:'Mathematics, programming and financial models.' },
   { file:'05', answer:'Financial analyst', alt:'A person comparing company financial reports and long-term performance charts.', clue:'Comparing company performance to support investment decisions.' },
-].map((picture,index)=>({...picture, letter:String.fromCharCode(65+index), src:withBase(`/teaching/courses/general-english/unit-9/session-4/job-images/${picture.file}.webp`), id:`job-picture-${lang}-${index}`}));
+].map((picture,index)=>({...picture, letter:String.fromCharCode(65+index), src:withBase(`/teaching/courses/college-english/unit-9/session-4/job-images/${picture.file}.webp`), id:`job-picture-${lang}-${index}`}));
 ---
 <div class="job-picture-gallery" aria-label="Eight job pictures">
   {pictures.map(picture=><button class="job-picture-card" type="button" data-job-picture-open={picture.id} aria-label={`Open Picture ${picture.letter}`} aria-haspopup="dialog">

@@ -35,7 +35,7 @@ export const unit5Session4Slides: UnitSlide[] = [
           "en": "Print the complete handout (PDF)",
           "zh": "列印完整講義（PDF）"
         },
-        "href": "/teaching/courses/general-english/unit-5/invitations-speaking-support.pdf",
+        "href": "/teaching/courses/college-english/unit-5/invitations-speaking-support.pdf",
         "download": true
       }
     ]
@@ -170,7 +170,7 @@ export const unit5Session4Slides: UnitSlide[] = [
           "en": "Print the complete handout (PDF)",
           "zh": "列印完整講義（PDF）"
         },
-        "href": "/teaching/courses/general-english/unit-5/invitations-speaking-support.pdf",
+        "href": "/teaching/courses/college-english/unit-5/invitations-speaking-support.pdf",
         "download": true
       }
     ]
